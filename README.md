@@ -33,6 +33,16 @@ Most people decide in a few seconds whether to stay on a website. So I keep thin
 
 Every site works on phones, tablets and desktops, loads fast, comes with revisions, and is handed over as clean, commented code.
 
+## Tech stack
+
+| | |
+|---|---|
+| **Languages** | HTML, CSS, JavaScript, QML |
+| **Tools** | Git, VS Code, Claude, Gemini |
+| **System** | Arch Linux |
+
+I use AI tools to work faster. The decisions stay with me: I choose the design, review the code and test the site before it reaches a client.
+
 ## Work
 
 | Project | Type | Links |
