@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="assets/logo-colored.webp" alt="MadeByMyst logo" width="72" />
+<img src="assets/logo.svg" alt="MadeByMyst logo" width="72" />
 
 # MadeByMyst
 
 ### Websites, simple on purpose.
 
-[![Live site](https://img.shields.io/badge/Live_site-madebymyst.github.io-ea0990?style=for-the-badge&logo=googlechrome&logoColor=white)](https://madebymyst.github.io)
+[![Live site](https://img.shields.io/badge/Live_site-madebymyst.github.io-e6588a?style=for-the-badge&logo=googlechrome&logoColor=white)](https://madebymyst.github.io)
 
 </div>
 
@@ -53,27 +53,74 @@ I use AI tools to work faster. The decisions stay with me: I choose the design, 
 | **RECUR** | Online store, concept brand | [Live](https://madebymyst.github.io/recur/) · [Code](https://github.com/MadeByMyst/recur) |
 | **MadeByMyst** | Portfolio, this repo | [Live](https://madebymyst.github.io/) |
 
+## The look
+
+Soft and flat, with a lot of life in it. No gradients, no glows and no blur.
+
+- **One pink.** `#e6588a` fills the main buttons and the "Why simple?" band, with dark text on it. A deeper pink (light theme) or a paler one (dark theme) is used for links, so every piece of text stays easy to read.
+- **Light and dark.** The site follows your system setting until you pick a theme with the button in the header, and remembers the choice.
+- **Type from Google Fonts:** Funnel Display for headings and Funnel Sans for everything else.
+- **Icons from Google:** Material Symbols Rounded, loaded from Google Fonts with only the icons the site uses. They're used sparingly, only where they do a job (arrows, the menu, the theme switch, status), and their fill and weight change smoothly.
+
+## Motion
+
+The site moves, but every movement has a reason, and none of it happens if you've asked your device for less motion.
+
+- The headline rises in word by word, then a pink line draws under "simple on purpose".
+- Parts of each page come up into place as they scroll into view, one after another.
+- A line slides under the menu to wherever you point, and under the tab you pick.
+- Buttons, tabs and list rows leave a ripple where you press them.
+- Work in the carousel grows into place as it slides in.
+- The pink band opens out as it arrives, and its words light up in reading order as you scroll through it.
+- The hourglass turns over: once in the header as a page opens, and every few seconds on the pink band.
+- On the work page, the picture and words cross-fade when you pick another project. Moving between pages fades softly too, in browsers that support it.
+
+## Pages
+
+Each page has its own layout.
+
+| Page | What's on it |
+|---|---|
+| `index.html` | A big hello, recent work in a row you can swipe, a tab for each kind of site, why simple, and ways to get in touch |
+| `work.html` | The projects in a list, with the one you pick shown in full beside it (one after another on phones) |
+| `services.html` | The four kinds of site, each with its example, beside what every site comes with, then common questions |
+| `about.html` | One column, read like a letter: how I work, how I use AI, the tech stack and credits |
+| `contact.html` | The contact form beside the other ways to reach me and how it works |
+| `404.html` | Shown by GitHub Pages for any address that doesn't exist |
+
+On wide screens the pages are in the header; on phones they sit in a bar at the bottom of the screen. Links to the old one-page site (like `/#contact`) still work: they open the page that part now lives on.
+
 ## How this site is built
 
 | File | What it does |
 |---|---|
-| `index.html` | The page, one section per part of the story |
-| `styles.css` | Design tokens at the top, then each section, written mobile-first |
-| `script.js` | Mobile menu, scroll effects, the FAQ animation and the contact form. The page works without it. |
+| `styles.css` | Design tokens at the top (each colour written light first, dark second), then each part, written mobile-first. All the motion is together near the end. |
+| `script.js` | The theme switch, the sliding lines, the ripple, the rise-in, the carousel buttons, the tabs, the project list, the copy button and the contact form. Every page works without it. |
 
-No frameworks, no build step. The only outside services are Google Fonts (Epunda Sans and M PLUS 2) and [FormSubmit](https://formsubmit.co) for the contact form.
+The header, the bar at the bottom and the footer are repeated in each page, so change them in all six files.
 
-To run it locally, open `index.html` in a browser, or serve the folder:
+**The offer.** A pink bar at the top of every page reads "20% discount for my first three clients", and the "How much does a website cost?" answer on `services.html` says the same. Once three clients have signed up, delete the `<div class="offer">` block from all six pages and that sentence from the answer. To use a new icon, add its name to the `icon_names` list in the Material Symbols link in each page's `<head>` (the list stays in a-z order), then write `<span class="i" aria-hidden="true">icon_name</span>`.
+
+No frameworks, no build step. The outside services are Google Fonts (type and icons) and [FormSubmit](https://formsubmit.co) for the contact form.
+
+To run it locally, serve the folder and open `http://localhost:8000`:
 
 ```bash
 python3 -m http.server
 ```
 
+## Credits
+
+| Asset | Source |
+|---|---|
+| Type | [Funnel Display and Funnel Sans](https://fonts.google.com/specimen/Funnel+Display) by NORD ID and Kristian Möller, SIL Open Font License, via Google Fonts |
+| Icons | [Material Symbols](https://fonts.google.com/icons) by Google, Apache License 2.0, via Google Fonts |
+| Screenshots | My own concept projects |
+
 ## Work with me
 
 <div align="center">
 
-[![Fiverr](https://img.shields.io/badge/Fiverr-1DBF73?style=for-the-badge&logo=fiverr&logoColor=white)](https://www.fiverr.com/s/DBbLZDo)
 [![Upwork](https://img.shields.io/badge/Upwork-6FDA44?style=for-the-badge&logo=upwork&logoColor=white)](https://www.upwork.com/freelancers/~01f1c8b9c3e2a7b9e5)
 [![Freelancer](https://img.shields.io/badge/Freelancer-29B2FE?style=for-the-badge&logo=freelancer&logoColor=white)](https://www.freelancer.com/u/mystiqdev)
 [![Instagram](https://img.shields.io/badge/Instagram-__mystiqdev72-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/_mystiqdev72/)
