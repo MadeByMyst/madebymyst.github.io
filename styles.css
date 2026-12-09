@@ -305,6 +305,26 @@ img {
   height: auto;
 }
 
+/* the project screenshots come in pairs, light and dark, and the page shows
+   the one that matches it. Dark is the dark mode, any palette, or a dark
+   system when nothing is picked. Both are lazy, so the hidden one never loads */
+:root[data-theme="light"]:not([data-palette]) .for-dark,
+:root:is([data-theme="dark"], [data-palette]) .for-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme], [data-palette]) .for-dark {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme], [data-palette]) .for-light {
+    display: none;
+  }
+}
+
 a {
   color: var(--primary);
   text-underline-offset: 3px;
