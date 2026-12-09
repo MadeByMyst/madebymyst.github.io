@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -8,6 +8,9 @@
     <meta name="theme-color" content="#fff8f8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#181213" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://madebymyst.github.io/services.html" />
+    <link rel="alternate" hreflang="ar" href="https://madebymyst.github.io/ar/services.html" />
+    <link rel="alternate" hreflang="en" href="https://madebymyst.github.io/services.html" />
+    <link rel="alternate" hreflang="x-default" href="https://madebymyst.github.io/services.html" />
 
     <!-- Link previews (WhatsApp, Instagram, LinkedIn, X...) -->
     <meta property="og:type" content="website" />
@@ -18,26 +21,31 @@
     <meta property="og:image" content="https://madebymyst.github.io/assets/social-card.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="ar_OM" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="assets/favicon.ico" sizes="32x32" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
-    <!-- Type (Funnel Display and Funnel Sans) and icons (Material Symbols), from Google Fonts -->
+    <!-- Type (Funnel Display and Funnel Sans, plus Noto Sans Arabic for the one Arabic word) and icons (Material Symbols), from Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&icon_names=add,arrow_forward,arrow_outward,check,check_circle,chevron_left,chevron_right,code,content_copy,dark_mode,design_services,error,home,light_mode,mail,person,send,work&display=block" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600&text=%D8%B9%D8%B1%D8%A8%D9%8A&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&icon_names=add,arrow_forward,arrow_outward,check,check_circle,chevron_left,chevron_right,code,content_copy,dark_mode,design_services,error,home,light_mode,mail,palette,person,send,work&display=block" />
     <link rel="stylesheet" href="styles.css" />
     <script>
-      // before the first paint: the theme you picked last time
+      // before the first paint: the theme and palette you picked last time
       (function () {
         var d = document.documentElement;
         d.classList.add("js");
         try {
           var t = localStorage.getItem("mbm-theme");
           if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+          var p = localStorage.getItem("mbm-palette");
+          if (p === "mocha" || p === "gruvbox" || p === "nord" || p === "tokyo") d.setAttribute("data-palette", p);
         } catch (e) {}
       })();
     </script>
@@ -67,9 +75,25 @@
           <a href="contact.html">Contact</a>
           <span class="nav-ink" aria-hidden="true"></span>
         </nav>
-        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
-          <span class="i" aria-hidden="true">light_mode</span>
-        </button>
+        <div class="theme-pick">
+          <button class="icon-btn theme-btn" type="button" data-theme-menu aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Theme" title="Theme">
+            <span class="i" aria-hidden="true">palette</span>
+          </button>
+          <!-- the theme menu: Default (light or dark), and four dark palettes developers know from their editors -->
+          <div class="theme-menu" id="theme-menu" hidden>
+            <p class="theme-menu-title">Theme</p>
+            <button type="button" data-palette="default" aria-pressed="true"><span class="sw" aria-hidden="true"><i style="background: #fff8f8"></i><i style="background: #181213"></i><i style="background: #e6588a"></i></span>Default<span class="i" aria-hidden="true">check</span></button>
+            <button type="button" data-palette="mocha" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background: #1e1e2e"></i><i style="background: #313244"></i><i style="background: #f5c2e7"></i></span>Catppuccin Mocha<span class="i" aria-hidden="true">check</span></button>
+            <button type="button" data-palette="gruvbox" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background: #282828"></i><i style="background: #3c3836"></i><i style="background: #fe8019"></i></span>Gruvbox<span class="i" aria-hidden="true">check</span></button>
+            <button type="button" data-palette="nord" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background: #2e3440"></i><i style="background: #3b4252"></i><i style="background: #88c0d0"></i></span>Nord<span class="i" aria-hidden="true">check</span></button>
+            <button type="button" data-palette="tokyo" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background: #1a1b26"></i><i style="background: #24283b"></i><i style="background: #7aa2f7"></i></span>Tokyo Night<span class="i" aria-hidden="true">check</span></button>
+            <div class="theme-mode" role="group" aria-label="Light or dark">
+              <button type="button" data-mode="light" aria-pressed="false"><span class="i" aria-hidden="true">light_mode</span>Light</button>
+              <button type="button" data-mode="dark" aria-pressed="false"><span class="i" aria-hidden="true">dark_mode</span>Dark</button>
+            </div>
+          </div>
+        </div>
+        <a class="lang" href="ar/services.html" hreflang="ar" lang="ar" aria-label="العربية">عربي</a>
         <a class="btn filled sm top-cta" href="contact.html">Start a project</a>
       </div>
     </header>
@@ -106,8 +130,8 @@
       <div class="svc-layout">
         <div class="svc-list">
           <article class="svc reveal" id="landing-pages" aria-labelledby="landing-pages-title">
-            <a class="svc-shot" href="https://madebymyst.github.io/silicon-vpn/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="assets/work-silicon-vpn.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
+            <a class="svc-shot" href="https://madebymyst.github.io/haven/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/work-haven.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
             </a>
             <div class="svc-body">
               <h2 id="landing-pages-title">Landing pages</h2>
@@ -118,12 +142,12 @@
                 <li><span class="i" aria-hidden="true">check</span><span>One obvious next step</span></li>
               </ul>
               <p class="svc-fit">Good for launches, apps, services and events.</p>
-              <a class="btn text sm" href="https://madebymyst.github.io/silicon-vpn/" target="_blank" rel="noopener">See an example: SiliconVPN<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (opens in a new tab)</span></a>
+              <a class="btn text sm" href="https://madebymyst.github.io/haven/" target="_blank" rel="noopener">See an example: Haven<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (opens in a new tab)</span></a>
             </div>
           </article>
           <article class="svc reveal" id="business-websites" aria-labelledby="business-websites-title">
-            <a class="svc-shot" href="https://madebymyst.github.io/logans-cafe/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="assets/work-logans-cafe.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
+            <a class="svc-shot" href="https://madebymyst.github.io/crema/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/work-crema.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
             </a>
             <div class="svc-body">
               <h2 id="business-websites-title">Business websites</h2>
@@ -134,7 +158,7 @@
                 <li><span class="i" aria-hidden="true">check</span><span>A look and a voice that feel like you</span></li>
               </ul>
               <p class="svc-fit">Good for cafés, studios, local services and freelancers.</p>
-              <a class="btn text sm" href="https://madebymyst.github.io/logans-cafe/" target="_blank" rel="noopener">See an example: Logan'sCafe<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (opens in a new tab)</span></a>
+              <a class="btn text sm" href="https://madebymyst.github.io/crema/" target="_blank" rel="noopener">See an example: Crema<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (opens in a new tab)</span></a>
             </div>
           </article>
           <article class="svc reveal" id="online-shops" aria-labelledby="online-shops-title">
@@ -154,8 +178,8 @@
             </div>
           </article>
           <article class="svc reveal" id="dashboards" aria-labelledby="dashboards-title">
-            <a class="svc-shot" href="https://madebymyst.github.io/logans-cafe-dashboard/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="assets/work-logans-cafe-dashboard.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
+            <a class="svc-shot" href="https://madebymyst.github.io/crema-dashboard/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/work-crema-dashboard.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
             </a>
             <div class="svc-body">
               <h2 id="dashboards-title">Dashboards</h2>
@@ -166,7 +190,7 @@
                 <li><span class="i" aria-hidden="true">check</span><span>Just as usable on a phone at the counter</span></li>
               </ul>
               <p class="svc-fit">Good for shop and café owners, and small teams.</p>
-              <a class="btn text sm" href="https://madebymyst.github.io/logans-cafe-dashboard/" target="_blank" rel="noopener">See an example: Logan'sCafe Dashboard<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (opens in a new tab)</span></a>
+              <a class="btn text sm" href="https://madebymyst.github.io/crema-dashboard/" target="_blank" rel="noopener">See an example: Crema Dashboard<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (opens in a new tab)</span></a>
             </div>
           </article>
         </div>

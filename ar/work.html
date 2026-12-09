@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>أعمالي | MadeByMyst</title>
+    <meta name="description" content="أربعة مواقع تجريبية حيّة من MadeByMyst: صفحة هبوط، وموقع مقهى، ولوحة تحكم، ومتجر إلكتروني، كلها مبنية بـHTML وCSS وJavaScript فقط." />
+    <meta name="theme-color" content="#fff8f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#181213" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://madebymyst.github.io/ar/work.html" />
+    <link rel="alternate" hreflang="ar" href="https://madebymyst.github.io/ar/work.html" />
+    <link rel="alternate" hreflang="en" href="https://madebymyst.github.io/work.html" />
+    <link rel="alternate" hreflang="x-default" href="https://madebymyst.github.io/work.html" />
+
+    <!-- Link previews (WhatsApp, Instagram, LinkedIn, X...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MadeByMyst" />
+    <meta property="og:url" content="https://madebymyst.github.io/ar/work.html" />
+    <meta property="og:title" content="أعمالي | MadeByMyst" />
+    <meta property="og:description" content="أربعة مواقع تجريبية حيّة من MadeByMyst: صفحة هبوط، وموقع مقهى، ولوحة تحكم، ومتجر إلكتروني، كلها مبنية بـHTML وCSS وJavaScript فقط." />
+    <meta property="og:image" content="https://madebymyst.github.io/assets/social-card-ar.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ar_OM" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="../assets/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+
+    <!-- Type (Alexandria and Noto Sans Arabic, with Funnel for the name) and icons (Material Symbols), from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400..800&family=Funnel+Display:wght@400..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Noto+Sans+Arabic:wght@300..800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&icon_names=add,arrow_forward,arrow_outward,check,check_circle,chevron_left,chevron_right,code,content_copy,dark_mode,design_services,error,home,light_mode,mail,palette,person,send,work&display=block" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script>
+      // before the first paint: the theme and palette you picked last time
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        try {
+          var t = localStorage.getItem("mbm-theme");
+          if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+          var p = localStorage.getItem("mbm-palette");
+          if (p === "mocha" || p === "gruvbox" || p === "nord" || p === "tokyo") d.setAttribute("data-palette", p);
+        } catch (e) {}
+      })();
+    </script>
+    <script src="../script.js" defer></script>
+  </head>
+
+  <body>
+    <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+    <!-- THE OFFER: take this out once the first three clients have signed up -->
+    <div class="offer">
+      <p class="wrap offer-inner">
+        <span><strong>خصم 20%</strong> لأول ثلاثة عملاء</span>
+        <a href="contact.html">ابدأ مشروعاً<span class="i i-go" aria-hidden="true">arrow_forward</span></a>
+      </p>
+    </div>
+
+    <!-- HEADER -->
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MadeByMyst</a>
+        <nav class="nav" aria-label="الصفحات">
+          <a href="index.html">الرئيسية</a>
+          <a href="work.html" aria-current="page">أعمالي</a>
+          <a href="services.html">خدماتي</a>
+          <a href="about.html">عنّي</a>
+          <a href="contact.html">تواصل</a>
+          <span class="nav-ink" aria-hidden="true"></span>
+        </nav>
+        <div class="theme-pick">
+          <button class="icon-btn theme-btn" type="button" data-theme-menu aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="المظهر" title="المظهر">
+            <span class="i" aria-hidden="true">palette</span>
+          </button>
+          <!-- the theme menu: Default (light or dark), and four dark palettes developers know from their editors -->
+          <div class="theme-menu" id="theme-menu" hidden>
+            <p class="theme-menu-title">المظهر</p>
+            <button type="button" data-palette="default" aria-pressed="true"><span class="sw" aria-hidden="true"><i style="background: #fff8f8"></i><i style="background: #181213"></i><i style="background: #e6588a"></i></span>الافتراضي<span class="i" aria-hidden="true">check</span></button>
+            <button type="button" data-palette="mocha" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background: #1e1e2e"></i><i style="background: #313244"></i><i style="background: #f5c2e7"></i></span>Catppuccin Mocha<span class="i" aria-hidden="true">check</span></button>
+            <button type="button" data-palette="gruvbox" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background: #282828"></i><i style="background: #3c3836"></i><i style="background: #fe8019"></i></span>Gruvbox<span class="i" aria-hidden="true">check</span></button>
+            <button type="button" data-palette="nord" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background: #2e3440"></i><i style="background: #3b4252"></i><i style="background: #88c0d0"></i></span>Nord<span class="i" aria-hidden="true">check</span></button>
+            <button type="button" data-palette="tokyo" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background: #1a1b26"></i><i style="background: #24283b"></i><i style="background: #7aa2f7"></i></span>Tokyo Night<span class="i" aria-hidden="true">check</span></button>
+            <div class="theme-mode" role="group" aria-label="فاتح أو داكن">
+              <button type="button" data-mode="light" aria-pressed="false"><span class="i" aria-hidden="true">light_mode</span>فاتح</button>
+              <button type="button" data-mode="dark" aria-pressed="false"><span class="i" aria-hidden="true">dark_mode</span>داكن</button>
+            </div>
+          </div>
+        </div>
+        <a class="lang" href="../work.html" hreflang="en" lang="en" aria-label="English">EN</a>
+        <a class="btn filled sm top-cta" href="contact.html">ابدأ مشروعاً</a>
+      </div>
+    </header>
+
+    <!-- On phones, the pages sit in a bar at the bottom of the screen -->
+    <nav class="tabbar" aria-label="الصفحات">
+      <a href="index.html">
+        <span class="pip"><span class="i" aria-hidden="true">home</span></span>الرئيسية
+      </a>
+      <a href="work.html" aria-current="page">
+        <span class="pip"><span class="i" aria-hidden="true">work</span></span>أعمالي
+      </a>
+      <a href="services.html">
+        <span class="pip"><span class="i" aria-hidden="true">design_services</span></span>خدماتي
+      </a>
+      <a href="about.html">
+        <span class="pip"><span class="i" aria-hidden="true">person</span></span>عنّي
+      </a>
+      <a href="contact.html">
+        <span class="pip"><span class="i" aria-hidden="true">mail</span></span>تواصل
+      </a>
+    </nav>
+
+    <main id="main" class="wrap">
+      <header class="page-top reveal">
+        <h1>أعمالي</h1>
+        <p class="lede">
+          أربعة مشاريع تجريبية لعلامات من الخيال، صمّمتها وبنيتها لأُظهر كيف
+          أتعامل مع طلب حقيقي. وكلها تعمل على الإنترنت بالعربية والإنجليزية،
+          فجرّبها على هاتفك أيضاً.
+        </p>
+      </header>
+
+      <div class="ld">
+        <nav aria-label="المشاريع" class="reveal">
+          <ul class="ld-list" data-picker>
+            <li>
+              <a href="#haven">
+                <img src="../assets/work-haven-ar.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
+                <span><strong>هيفن</strong><small>صفحة هبوط</small></span>
+                <span class="i" aria-hidden="true">chevron_right</span>
+              </a>
+            </li>
+            <li>
+              <a href="#crema">
+                <img src="../assets/work-crema-ar.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
+                <span><strong>كريما</strong><small>موقع أعمال</small></span>
+                <span class="i" aria-hidden="true">chevron_right</span>
+              </a>
+            </li>
+            <li>
+              <a href="#crema-dashboard">
+                <img src="../assets/work-crema-dashboard-ar.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
+                <span><strong>لوحة كريما</strong><small>لوحة تحكم</small></span>
+                <span class="i" aria-hidden="true">chevron_right</span>
+              </a>
+            </li>
+            <li>
+              <a href="#recur">
+                <img src="../assets/work-recur-ar.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
+                <span><strong>RECUR</strong><small>متجر إلكتروني</small></span>
+                <span class="i" aria-hidden="true">chevron_right</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="ld-detail">
+          <article class="project reveal" id="haven" aria-labelledby="haven-title">
+            <a class="project-shot" href="https://madebymyst.github.io/haven/ar/" target="_blank" rel="noopener">
+              <img src="../assets/work-haven-ar.webp" alt="الصفحة الرئيسية لهيفن بعنوان «العالم بين يديك. على طريقتك.» بجانب صورة للأرض ليلاً" width="1200" height="750" decoding="async" />
+              <span class="vh">زيارة هيفن (تُفتح في نافذة جديدة)</span>
+            </a>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="chip">صفحة هبوط</span>
+                <span class="chip">علامة تجريبية</span>
+              </div>
+              <h2 id="haven-title">هيفن</h2>
+              <p>موقع لتطبيق خصوصية يشرح بكلمات بسيطة لماذا لا يكون الواي فاي العام خاصاً. خمس صفحات بالعربية والإنجليزية: كيف يعمل الـVPN، وكل مواقع الخوادم مع الوقت فيها الآن، وأسعار بسيطة، وصفحة دفع تُفتح في نافذة منبثقة.</p>
+              <h3>جرّب</h3>
+              <ul class="checks">
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>اختر خطة وأكمل الدفع في النافذة المنبثقة، بالبيانات التجريبية</span></li>
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>ابحث عن مدينة فيها خادم، واعرف كم الساعة هناك</span></li>
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>بدّل الأسعار بين الشهري والسنوي</span></li>
+              </ul>
+              <div class="actions">
+                <a class="btn filled" href="https://madebymyst.github.io/haven/ar/" target="_blank" rel="noopener">زيارة هيفن<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (تُفتح في نافذة جديدة)</span></a>
+                <a class="btn outlined" href="https://github.com/MadeByMyst/haven" target="_blank" rel="noopener"><span class="i" aria-hidden="true">code</span>شاهد الكود<span class="vh"> (تُفتح في نافذة جديدة)</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" id="crema" aria-labelledby="crema-title">
+            <a class="project-shot" href="https://madebymyst.github.io/crema/ar/" target="_blank" rel="noopener">
+              <img src="../assets/work-crema-ar.webp" alt="الصفحة الرئيسية لكريما بعنوان «نُحضّرها بعناية، ونقدّمها بحب.» بجانب صورة فناجين القهوة" width="1200" height="750" decoding="async" />
+              <span class="vh">زيارة كريما (تُفتح في نافذة جديدة)</span>
+            </a>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="chip">موقع أعمال</span>
+                <span class="chip">علامة تجريبية</span>
+              </div>
+              <h2 id="crema-title">كريما</h2>
+              <p>موقع لمقهى حيّ دافئ: صور دافئة، وقائمة تتصفّحها في ثوانٍ، ومواعيد تخبرك إن كان مفتوحاً الآن. بالعربية والإنجليزية، وبوضعين فاتح وداكن.</p>
+              <h3>جرّب</h3>
+              <ul class="checks">
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>اعرف إن كان مفتوحاً الآن، في أعلى كل صفحة</span></li>
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>أشر إلى القائمة في الصفحة الرئيسية لترى صورة كل قسم</span></li>
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>تصفّح القائمة كاملة، مرتّبة كقائمة مقهى مطبوعة</span></li>
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>بدّل إلى الإنجليزية لترى الموقع كله ينقلب من اليسار إلى اليمين</span></li>
+              </ul>
+              <div class="actions">
+                <a class="btn filled" href="https://madebymyst.github.io/crema/ar/" target="_blank" rel="noopener">زيارة كريما<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (تُفتح في نافذة جديدة)</span></a>
+                <a class="btn outlined" href="https://github.com/MadeByMyst/crema" target="_blank" rel="noopener"><span class="i" aria-hidden="true">code</span>شاهد الكود<span class="vh"> (تُفتح في نافذة جديدة)</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" id="crema-dashboard" aria-labelledby="crema-dashboard-title">
+            <a class="project-shot" href="https://madebymyst.github.io/crema-dashboard/ar/" target="_blank" rel="noopener">
+              <img src="../assets/work-crema-dashboard-ar.webp" alt="لوحة كريما بمبيعات اليوم ورسم المبيعات حسب الساعة وطابور الطلبات" width="1200" height="750" decoding="async" />
+              <span class="vh">زيارة لوحة كريما (تُفتح في نافذة جديدة)</span>
+            </a>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="chip">لوحة تحكم</span>
+                <span class="chip">علامة تجريبية</span>
+              </div>
+              <h2 id="crema-dashboard-title">لوحة كريما</h2>
+              <p>المقهى نفسه من خلف الكاونتر، بهدوء موقعه نفسه: لوحة يتابعها الفريق طوال اليوم، فيها مبيعات اليوم بجانب مبيعات الأسبوع الماضي، وطابور طلبات حيّ، وقائمة قابلة للتعديل، ومخزون يخبرك بما تطلبه بعد ذلك.</p>
+              <h3>جرّب</h3>
+              <ul class="checks">
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>شاهد أرقام اليوم تكبر مع انضمام طلبات جديدة إلى الطابور</span></li>
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>حوّل رسماً بيانياً إلى جدول، أو تنقّل فيه بلوحة المفاتيح</span></li>
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>غيّر سعراً أو مميّز اليوم، ويبقى التغيير في متصفحك فقط</span></li>
+              </ul>
+              <div class="actions">
+                <a class="btn filled" href="https://madebymyst.github.io/crema-dashboard/ar/" target="_blank" rel="noopener">زيارة لوحة كريما<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (تُفتح في نافذة جديدة)</span></a>
+                <a class="btn outlined" href="https://github.com/MadeByMyst/crema-dashboard" target="_blank" rel="noopener"><span class="i" aria-hidden="true">code</span>شاهد الكود<span class="vh"> (تُفتح في نافذة جديدة)</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" id="recur" aria-labelledby="recur-title">
+            <a class="project-shot" href="https://madebymyst.github.io/recur/ar/" target="_blank" rel="noopener">
+              <img src="../assets/work-recur-ar.webp" alt="الصفحة الرئيسية لـRECUR بعنوان «ملابس صُنعت لتُلبس مرة بعد مرة.» بجانب صور هودي صدئي وبنطال أسود" width="1200" height="750" decoding="async" />
+              <span class="vh">زيارة RECUR (تُفتح في نافذة جديدة)</span>
+            </a>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="chip">متجر إلكتروني</span>
+                <span class="chip">علامة تجريبية</span>
+              </div>
+              <h2 id="recur-title">RECUR</h2>
+              <p>متجر لعلامة ملابس شارع بلا إصدارات محدودة، بالعربية والإنجليزية. تُفتح المنتجات في نافذة منبثقة، وتتذكّر الحقيبة ما فيها، ولا تأخذ صفحة الدفع أي مال، والمقاس الذي نفد يخبرك بيوم عودته.</p>
+              <h3>جرّب</h3>
+              <ul class="checks">
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>افتح منتجاً، واختر لوناً ومقاساً، وأضفه إلى الحقيبة</span></li>
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>ابحث عن مقاس نفد واعرف يوم عودته</span></li>
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>أكمل صفحة الدفع بالبيانات التجريبية</span></li>
+              </ul>
+              <div class="actions">
+                <a class="btn filled" href="https://madebymyst.github.io/recur/ar/" target="_blank" rel="noopener">زيارة RECUR<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (تُفتح في نافذة جديدة)</span></a>
+                <a class="btn outlined" href="https://github.com/MadeByMyst/recur" target="_blank" rel="noopener"><span class="i" aria-hidden="true">code</span>شاهد الكود<span class="vh"> (تُفتح في نافذة جديدة)</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <p class="this-site reveal">
+        والموقع الذي تتصفّحه الآن.
+        <a class="btn text sm" href="https://github.com/MadeByMyst/madebymyst.github.io" target="_blank" rel="noopener">شاهد كوده على GitHub<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (تُفتح في نافذة جديدة)</span></a>
+      </p>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-foot">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MadeByMyst</a>
+            <p>مواقع بسيطة للشركات الصغيرة والمنتجات الجديدة، من عُمان.</p>
+          </div>
+          <nav class="foot-col" aria-labelledby="foot-pages">
+            <h2 id="foot-pages">الصفحات</h2>
+            <ul>
+              <li><a href="index.html">الرئيسية</a></li>
+              <li><a href="work.html">أعمالي</a></li>
+              <li><a href="services.html">خدماتي</a></li>
+              <li><a href="about.html">عنّي</a></li>
+              <li><a href="contact.html">تواصل</a></li>
+            </ul>
+          </nav>
+          <nav class="foot-col" aria-labelledby="foot-elsewhere">
+            <h2 id="foot-elsewhere">تجدني على</h2>
+            <ul>
+              <li><a href="mailto:mystique20084589@gmail.com">البريد الإلكتروني</a></li>
+              <li><a href="https://www.upwork.com/freelancers/~01f1c8b9c3e2a7b9e5" target="_blank" rel="noopener">Upwork<span class="vh"> (تُفتح في نافذة جديدة)</span></a></li>
+              <li><a href="https://www.freelancer.com/u/mystiqdev" target="_blank" rel="noopener">Freelancer<span class="vh"> (تُفتح في نافذة جديدة)</span></a></li>
+              <li><a href="https://github.com/MadeByMyst" target="_blank" rel="noopener">GitHub<span class="vh"> (تُفتح في نافذة جديدة)</span></a></li>
+              <li><a href="https://www.instagram.com/_mystiqdev72/" target="_blank" rel="noopener">Instagram<span class="vh"> (تُفتح في نافذة جديدة)</span></a></li>
+              <li><a href="https://www.linkedin.com/in/mystique-x-9572b93a7/" target="_blank" rel="noopener">LinkedIn<span class="vh"> (تُفتح في نافذة جديدة)</span></a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="foot-bottom">
+          <p>&copy; <span data-year>2026</span> MadeByMyst (Shahab MD)</p>
+          <a href="about.html#credits">الخطوط والأيقونات والشكر</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

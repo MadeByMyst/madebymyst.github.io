@@ -1,9 +1,11 @@
 /* MadeByMyst script.js
    Plain JavaScript, no libraries. Every page works without it; this adds the
-   theme switch, the lines that slide under the menu and the tabs, the ripple
+   theme menu, the lines that slide under the menu and the tabs, the ripple
    where you press, parts of the page rising into view, the work carousel, the
-   project list, the copy button and the contact form. Anyone who has asked
-   their device for less motion gets all of it without the movement. */
+   project list, the copy button and the contact form. The same file runs the
+   Arabic pages and the English ones (in en/): it reads the language from
+   <html lang>. Anyone who has asked their device for less motion gets all of
+   it without the movement. */
 
 (function () {
   "use strict";
@@ -12,6 +14,24 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+  const arabic = doc.lang.startsWith("ar");
+  const rtl = doc.dir === "rtl";
+
+  const words = arabic
+    ? {
+        copied: "تم النسخ",
+        emailCopied: "تم نسخ البريد الإلكتروني",
+        sending: "جارٍ الإرسال…",
+        sent: "شكراً لك! رسالتك في طريقها إليّ، وسأردّ عليك قريباً.",
+        notSent: "عذراً، لم تُرسل الرسالة. حاول مرة أخرى، أو راسلني على mystique20084589@gmail.com.",
+      }
+    : {
+        copied: "Copied",
+        emailCopied: "Email address copied",
+        sending: "Sending…",
+        sent: "Thank you! Your message is on its way. I'll reply soon.",
+        notSent: "Sorry, that didn't send. Please try again, or email me at mystique20084589@gmail.com.",
+      };
 
   // runs a change as a smooth cross-fade where the browser can, or at once
   function smoothly(change) {
@@ -23,54 +43,98 @@
     document.startViewTransition(change).finished.finally(() => doc.classList.remove("vt-local"));
   }
 
-  /* ------------------------------------------------------------ the theme */
+  /* ------------------------------------------------------- the theme menu
+     Default is the pink one, light or dark: it follows the device until you
+     pick one, and picking the device's own goes back to following it. The
+     other four (Catppuccin Mocha, Gruvbox, Nord, Tokyo Night) are dark
+     palettes. Both choices are kept in this browser and put back in the
+     <head> before the first paint. */
 
   const systemLight = matchMedia("(prefers-color-scheme: light)");
+  const pickBox = $(".theme-pick");
+  const menuButton = $("[data-theme-menu]");
+  const menu = $(".theme-menu");
 
   function isLight() {
     const chosen = doc.getAttribute("data-theme");
     return chosen ? chosen === "light" : systemLight.matches;
   }
 
+  function store(key, value) {
+    try {
+      if (value) localStorage.setItem(key, value);
+      else localStorage.removeItem(key);
+    } catch (e) {}
+  }
+
   function showTheme() {
+    const palette = doc.getAttribute("data-palette") || "default";
     const light = isLight();
-    $$("[data-theme-toggle]").forEach((button) => {
-      $(".i", button).textContent = light ? "dark_mode" : "light_mode";
-      const label = light ? "Switch to the dark theme" : "Switch to the light theme";
-      button.setAttribute("aria-label", label);
-      button.title = label;
+    $$("[data-palette]", menu || document).forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.palette === palette));
     });
+    $$("[data-mode]", menu || document).forEach((button) => {
+      button.setAttribute("aria-pressed", String((button.dataset.mode === "light") === light));
+    });
+    const modeRow = $(".theme-mode");
+    if (modeRow) modeRow.hidden = palette !== "default";
     // the phone's address bar takes the page's colour
     const bg = getComputedStyle(document.body).backgroundColor;
     $$('meta[name="theme-color"]').forEach((meta) => {
       meta.dataset.system ??= meta.content;
-      meta.content = doc.hasAttribute("data-theme") ? bg : meta.dataset.system;
+      meta.content = doc.hasAttribute("data-theme") || doc.hasAttribute("data-palette") ? bg : meta.dataset.system;
     });
   }
 
-  // picking the theme your system already uses goes back to following the system
-  function toggleTheme(button) {
-    const next = isLight() ? "dark" : "light";
+  function setPalette(palette) {
     smoothly(() => {
-      try {
-        if ((next === "light") === systemLight.matches) {
-          doc.removeAttribute("data-theme");
-          localStorage.removeItem("mbm-theme");
-        } else {
-          doc.setAttribute("data-theme", next);
-          localStorage.setItem("mbm-theme", next);
-        }
-      } catch (e) {
-        doc.setAttribute("data-theme", next);
+      if (palette === "default") doc.removeAttribute("data-palette");
+      else doc.setAttribute("data-palette", palette);
+      store("mbm-palette", palette === "default" ? "" : palette);
+      showTheme();
+    });
+  }
+
+  function setMode(mode) {
+    smoothly(() => {
+      if ((mode === "light") === systemLight.matches) {
+        doc.removeAttribute("data-theme");
+        store("mbm-theme", "");
+      } else {
+        doc.setAttribute("data-theme", mode);
+        store("mbm-theme", mode);
       }
       showTheme();
     });
-    button.classList.remove("turning");
-    void button.offsetWidth;
-    button.classList.add("turning");
   }
 
-  $$("[data-theme-toggle]").forEach((button) => button.addEventListener("click", () => toggleTheme(button)));
+  function setMenu(open, returnFocus) {
+    if (!menu) return;
+    menu.hidden = !open;
+    menuButton.setAttribute("aria-expanded", String(open));
+    if (open) ($('[aria-pressed="true"]', menu) || $("button", menu)).focus();
+    else if (returnFocus) menuButton.focus();
+  }
+
+  if (menu) {
+    menuButton.addEventListener("click", () => setMenu(menu.hidden));
+    menu.addEventListener("click", (event) => {
+      const choice = event.target.closest("[data-palette], [data-mode]");
+      if (!choice) return;
+      if (choice.dataset.palette) setPalette(choice.dataset.palette);
+      else setMode(choice.dataset.mode);
+    });
+    // Escape, or a click anywhere else, closes it
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.hidden) setMenu(false, true);
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (!menu.hidden && !pickBox.contains(event.target)) setMenu(false);
+    });
+    pickBox.addEventListener("focusout", (event) => {
+      if (!menu.hidden && event.relatedTarget && !pickBox.contains(event.relatedTarget)) setMenu(false);
+    });
+  }
   systemLight.addEventListener("change", showTheme);
   showTheme();
 
@@ -162,7 +226,10 @@
     tabs.forEach((tab, n) => {
       tab.addEventListener("click", () => select(n, false));
       tab.addEventListener("keydown", (event) => {
-        const keys = { ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: tabs.length - 1 };
+        // the arrow that points the way the page reads goes to the next tab
+        const keys = rtl
+          ? { ArrowLeft: n + 1, ArrowRight: n - 1, Home: 0, End: tabs.length - 1 }
+          : { ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: tabs.length - 1 };
         if (!(event.key in keys)) return;
         event.preventDefault();
         select((keys[event.key] + tabs.length) % tabs.length, true);
@@ -181,14 +248,19 @@
     const [prev, next] = $$("button", controls);
     const step = () => (track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + 16 : 300);
 
+    // in Arabic the row starts on the right and scrolls towards the left, so
+    // scrollLeft counts down from 0, and "next" moves left
+    const way = rtl ? -1 : 1;
+
     function update() {
       const max = track.scrollWidth - track.clientWidth - 2;
-      prev.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft >= max;
+      const done = Math.abs(track.scrollLeft);
+      prev.disabled = done <= 2;
+      next.disabled = done >= max;
     }
 
-    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: calm ? "auto" : "smooth" }));
-    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: calm ? "auto" : "smooth" }));
+    prev.addEventListener("click", () => track.scrollBy({ left: -step() * way, behavior: calm ? "auto" : "smooth" }));
+    next.addEventListener("click", () => track.scrollBy({ left: step() * way, behavior: calm ? "auto" : "smooth" }));
     track.addEventListener("scroll", update, { passive: true });
     addEventListener("resize", update);
     update();
@@ -318,8 +390,8 @@
         return;
       }
       icon.textContent = "check";
-      button.setAttribute("aria-label", "Copied");
-      if (status) status.textContent = "Email address copied";
+      button.setAttribute("aria-label", words.copied);
+      if (status) status.textContent = words.emailCopied;
       setTimeout(() => {
         icon.textContent = "content_copy";
         button.setAttribute("aria-label", label);
@@ -354,7 +426,7 @@
       const label = $(".btn-label", button);
       const original = label.textContent;
       button.disabled = true;
-      label.textContent = "Sending…";
+      label.textContent = words.sending;
       status.className = "form-status";
       status.textContent = "";
 
@@ -367,9 +439,9 @@
         const result = await response.json();
         if (!response.ok || String(result.success) !== "true") throw new Error("not accepted");
         form.reset();
-        say("success", "Thank you! Your message is on its way. I'll reply soon.");
+        say("success", words.sent);
       } catch (e) {
-        say("error", "Sorry, that didn't send. Please try again, or email me at mystique20084589@gmail.com.");
+        say("error", words.notSent);
       } finally {
         button.disabled = false;
         label.textContent = original;

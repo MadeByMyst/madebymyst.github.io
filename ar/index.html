@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MadeByMyst | مواقع بسيطة عن قصد</title>
+    <meta name="description" content="مواقع بسيطة وسريعة للشركات الصغيرة والمنتجات الجديدة، من MadeByMyst في عُمان: صفحات هبوط، ومواقع أعمال، ومتاجر إلكترونية، ولوحات تحكم." />
+    <meta name="theme-color" content="#fff8f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#181213" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://madebymyst.github.io/ar/" />
+    <link rel="alternate" hreflang="ar" href="https://madebymyst.github.io/ar/" />
+    <link rel="alternate" hreflang="en" href="https://madebymyst.github.io/" />
+    <link rel="alternate" hreflang="x-default" href="https://madebymyst.github.io/" />
+
+    <!-- Link previews (WhatsApp, Instagram, LinkedIn, X...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MadeByMyst" />
+    <meta property="og:url" content="https://madebymyst.github.io/ar/" />
+    <meta property="og:title" content="MadeByMyst | مواقع بسيطة عن قصد" />
+    <meta property="og:description" content="مواقع بسيطة وسريعة للشركات الصغيرة والمنتجات الجديدة، من MadeByMyst في عُمان: صفحات هبوط، ومواقع أعمال، ومتاجر إلكترونية، ولوحات تحكم." />
+    <meta property="og:image" content="https://madebymyst.github.io/assets/social-card-ar.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ar_OM" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="../assets/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+
+    <!-- Type (Alexandria and Noto Sans Arabic, with Funnel for the name) and icons (Material Symbols), from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400..800&family=Funnel+Display:wght@400..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Noto+Sans+Arabic:wght@300..800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&icon_names=add,arrow_forward,arrow_outward,check,check_circle,chevron_left,chevron_right,code,content_copy,dark_mode,design_services,error,home,light_mode,mail,palette,person,send,work&display=block" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script>
+      // before the first paint: the theme and palette you picked last time
+      (function () {
+        var d = document.documentElement;
+        var moved = { work: "work.html", services: "services.html", process: "contact.html#how", about: "about.html", faq: "services.html#faq", contact: "contact.html" };
+        var to = moved[location.hash.slice(1)];
+        if (to) location.replace(to);
+        d.classList.add("js");
+        try {
+          var t = localStorage.getItem("mbm-theme");
+          if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+          var p = localStorage.getItem("mbm-palette");
+          if (p === "mocha" || p === "gruvbox" || p === "nord" || p === "tokyo") d.setAttribute("data-palette", p);
+        } catch (e) {}
+      })();
+    </script>
+    <script src="../script.js" defer></script>
+  </head>
+
+  <body>
+    <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+    <!-- HEADER -->
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MadeByMyst</a>
+        <nav class="nav" aria-label="الصفحات">
+          <a href="index.html" aria-current="page">الرئيسية</a>
+          <a href="work.html">أعمالي</a>
+          <a href="services.html">خدماتي</a>
+          <a href="about.html">عنّي</a>
+          <a href="contact.html">تواصل</a>
+          <span class="nav-ink" aria-hidden="true"></span>
+        </nav>
+        <div class="theme-pick">
+          <button class="icon-btn theme-btn" type="button" data-theme-menu aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="المظهر" title="المظهر">
+            <span class="i" aria-hidden="true">palette</span>
+          </button>
+          <!-- the theme menu: Default (light or dark), and four dark palettes developers know from their editors -->
+          <div class="theme-menu" id="theme-menu" hidden>
+            <p class="theme-menu-title">المظهر</p>
+            <button type="button" data-palette="default" aria-pressed="true"><span class="sw" aria-hidden="true"><i style="background: #fff8f8"></i><i style="background: #181213"></i><i style="background: #e6588a"></i></span>الافتراضي<span class="i" aria-hidden="true">check</span></button>
+            <button type="button" data-palette="mocha" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background: #1e1e2e"></i><i style="background: #313244"></i><i style="background: #f5c2e7"></i></span>Catppuccin Mocha<span class="i" aria-hidden="true">check</span></button>
+            <button type="button" data-palette="gruvbox" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background: #282828"></i><i style="background: #3c3836"></i><i style="background: #fe8019"></i></span>Gruvbox<span class="i" aria-hidden="true">check</span></button>
+            <button type="button" data-palette="nord" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background: #2e3440"></i><i style="background: #3b4252"></i><i style="background: #88c0d0"></i></span>Nord<span class="i" aria-hidden="true">check</span></button>
+            <button type="button" data-palette="tokyo" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background: #1a1b26"></i><i style="background: #24283b"></i><i style="background: #7aa2f7"></i></span>Tokyo Night<span class="i" aria-hidden="true">check</span></button>
+            <div class="theme-mode" role="group" aria-label="فاتح أو داكن">
+              <button type="button" data-mode="light" aria-pressed="false"><span class="i" aria-hidden="true">light_mode</span>فاتح</button>
+              <button type="button" data-mode="dark" aria-pressed="false"><span class="i" aria-hidden="true">dark_mode</span>داكن</button>
+            </div>
+          </div>
+        </div>
+        <a class="lang" href="../index.html" hreflang="en" lang="en" aria-label="English">EN</a>
+        <a class="btn filled sm top-cta" href="contact.html">ابدأ مشروعاً</a>
+      </div>
+    </header>
+
+    <!-- On phones, the pages sit in a bar at the bottom of the screen -->
+    <nav class="tabbar" aria-label="الصفحات">
+      <a href="index.html" aria-current="page">
+        <span class="pip"><span class="i" aria-hidden="true">home</span></span>الرئيسية
+      </a>
+      <a href="work.html">
+        <span class="pip"><span class="i" aria-hidden="true">work</span></span>أعمالي
+      </a>
+      <a href="services.html">
+        <span class="pip"><span class="i" aria-hidden="true">design_services</span></span>خدماتي
+      </a>
+      <a href="about.html">
+        <span class="pip"><span class="i" aria-hidden="true">person</span></span>عنّي
+      </a>
+      <a href="contact.html">
+        <span class="pip"><span class="i" aria-hidden="true">mail</span></span>تواصل
+      </a>
+    </nav>
+
+    <main id="main">
+      <!-- INTRO: the headline rises in word by word -->
+      <section class="wrap intro" aria-labelledby="intro-title">
+        <h1 id="intro-title">
+          <span class="line"><span class="word"><span style="--i: 0">أهلاً،</span></span> <span class="word"><span style="--i: 1">أنا</span></span> <span class="who" tabindex="0" data-name="Shahab MD" aria-describedby="real-name"><span class="word"><span style="--i: 2">Myst</span></span></span></span>
+          <span class="line"><span class="word"><span style="--i: 3">مواقعي</span></span> <span class="hl"><span class="word"><span style="--i: 4">بسيطة</span></span> <span class="word"><span style="--i: 5">عن</span></span> <span class="word"><span style="--i: 6">قصد.</span></span></span></span>
+        </h1>
+        <!-- read out by screen readers as the description of "Myst." -->
+        <span id="real-name" hidden>Shahab MD</span>
+        <div class="intro-row">
+          <div>
+            <p class="lede">
+              أعمل في تطوير الواجهات الأمامية من عُمان. أصنع صفحات هبوط ومواقع
+              أعمال ومتاجر إلكترونية ولوحات تحكم للشركات الصغيرة والمنتجات الجديدة:
+              واضحة، وسريعة التحميل، وسهلة الاستخدام على أي هاتف.
+            </p>
+            <p class="note">أستقبل مشاريع جديدة · من عُمان (GMT+4)</p>
+          </div>
+          <div class="actions">
+            <a class="btn filled" href="contact.html">ابدأ مشروعاً<span class="i i-go" aria-hidden="true">arrow_forward</span></a>
+            <a class="btn outlined" href="work.html">شاهد أعمالي</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECENT WORK: swipe through, or use the arrows -->
+      <section aria-labelledby="work-title">
+        <div class="wrap section-head reveal">
+          <div>
+            <h2 id="work-title">أحدث الأعمال</h2>
+            <p>مشاريع تجريبية لعلامات من الخيال، صمّمتها وبنيتها لأُظهر كيف أتعامل مع طلب حقيقي. وكلها تعمل على الإنترنت، بالعربية والإنجليزية.</p>
+          </div>
+          <div class="carousel-nav" data-carousel="work-row">
+            <button class="icon-btn outlined" type="button" aria-label="المشروع السابق"><span class="i" aria-hidden="true">chevron_left</span></button>
+            <button class="icon-btn outlined" type="button" aria-label="المشروع التالي"><span class="i" aria-hidden="true">chevron_right</span></button>
+          </div>
+        </div>
+        <ul class="carousel" id="work-row" data-stagger>
+          <li class="slide">
+            <a href="work.html#haven">
+              <span class="frame"><img src="../assets/work-haven-ar.webp" alt="" width="1200" height="750" decoding="async" /></span>
+              <span class="slide-text"><strong>هيفن</strong><span>صفحة هبوط</span><span class="i" aria-hidden="true">arrow_forward</span></span>
+            </a>
+          </li>
+          <li class="slide">
+            <a href="work.html#crema">
+              <span class="frame"><img src="../assets/work-crema-ar.webp" alt="" width="1200" height="750" decoding="async" /></span>
+              <span class="slide-text"><strong>كريما</strong><span>موقع أعمال</span><span class="i" aria-hidden="true">arrow_forward</span></span>
+            </a>
+          </li>
+          <li class="slide">
+            <a href="work.html#crema-dashboard">
+              <span class="frame"><img src="../assets/work-crema-dashboard-ar.webp" alt="" width="1200" height="750" decoding="async" /></span>
+              <span class="slide-text"><strong>لوحة كريما</strong><span>لوحة تحكم</span><span class="i" aria-hidden="true">arrow_forward</span></span>
+            </a>
+          </li>
+          <li class="slide">
+            <a href="work.html#recur">
+              <span class="frame"><img src="../assets/work-recur-ar.webp" alt="" width="1200" height="750" decoding="async" /></span>
+              <span class="slide-text"><strong>RECUR</strong><span>متجر إلكتروني</span><span class="i" aria-hidden="true">arrow_forward</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- WHAT I MAKE: one tab for each kind of site -->
+      <section class="wrap section" aria-labelledby="make-title">
+        <div class="section-head reveal">
+          <div>
+            <h2 id="make-title">ما أستطيع صنعه لك</h2>
+            <p>أربعة أنواع من المواقع، لكل منها مثال حيّ تجرّبه قبل أن تتواصل معي.</p>
+          </div>
+          <a class="btn text" href="services.html">كل التفاصيل<span class="i i-go" aria-hidden="true">arrow_forward</span></a>
+        </div>
+        <div class="tabs reveal" role="tablist" aria-label="أنواع المواقع">
+          <button class="tab" type="button" role="tab" id="tab-landing-pages" aria-controls="panel-landing-pages" aria-selected="true">صفحات الهبوط</button>
+          <button class="tab" type="button" role="tab" id="tab-business-websites" aria-controls="panel-business-websites" aria-selected="false">مواقع الأعمال</button>
+          <button class="tab" type="button" role="tab" id="tab-online-shops" aria-controls="panel-online-shops" aria-selected="false">المتاجر الإلكترونية</button>
+          <button class="tab" type="button" role="tab" id="tab-dashboards" aria-controls="panel-dashboards" aria-selected="false">لوحات التحكم</button>
+          <span class="tab-ink" aria-hidden="true"></span>
+        </div>
+        <div class="panel" id="panel-landing-pages" role="tabpanel" aria-labelledby="tab-landing-pages">
+          <div class="panel-copy">
+            <h3>صفحات الهبوط</h3>
+            <p>صفحة واحدة بمهمة واحدة: تشرح منتجك أو عرضك، ثم تدفع الناس إلى التسجيل أو الحجز أو التواصل.</p>
+            <ul class="checks">
+              <li><span class="i" aria-hidden="true">check</span><span>عنوان يفهمه الناس في ثوانٍ</span></li>
+              <li><span class="i" aria-hidden="true">check</span><span>المزايا والأسعار والإجابات بترتيب واضح</span></li>
+              <li><span class="i" aria-hidden="true">check</span><span>خطوة تالية واضحة</span></li>
+            </ul>
+            <p class="fit">مناسبة لإطلاق المنتجات والتطبيقات والخدمات والفعاليات.</p>
+          </div>
+          <a class="example" href="https://madebymyst.github.io/haven/ar/" target="_blank" rel="noopener">
+            <span class="shot"><img src="../assets/work-haven-ar.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>
+            <span class="example-label">مثال: هيفن<span class="i" aria-hidden="true">arrow_outward</span></span><span class="vh"> (تُفتح في نافذة جديدة)</span>
+          </a>
+        </div>
+        <div class="panel" id="panel-business-websites" role="tabpanel" aria-labelledby="tab-business-websites">
+          <div class="panel-copy">
+            <h3>مواقع الأعمال</h3>
+            <p>صفحات قليلة منظّمة جيداً، تُظهر ما تقدّمه وتسهّل على الناس الوصول إليك.</p>
+            <ul class="checks">
+              <li><span class="i" aria-hidden="true">check</span><span>خدماتك أو قائمتك أو أسعارك، سهلة التصفّح</span></li>
+              <li><span class="i" aria-hidden="true">check</span><span>المواعيد والموقع وبيانات التواصل في الواجهة</span></li>
+              <li><span class="i" aria-hidden="true">check</span><span>شكل وأسلوب يشبهانك</span></li>
+            </ul>
+            <p class="fit">مناسبة للمقاهي والاستوديوهات والخدمات المحلية والمستقلين.</p>
+          </div>
+          <a class="example" href="https://madebymyst.github.io/crema/ar/" target="_blank" rel="noopener">
+            <span class="shot"><img src="../assets/work-crema-ar.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>
+            <span class="example-label">مثال: كريما<span class="i" aria-hidden="true">arrow_outward</span></span><span class="vh"> (تُفتح في نافذة جديدة)</span>
+          </a>
+        </div>
+        <div class="panel" id="panel-online-shops" role="tabpanel" aria-labelledby="tab-online-shops">
+          <div class="panel-copy">
+            <h3>المتاجر الإلكترونية</h3>
+            <p>متجر صغير يستمتع الناس بتصفّحه، ويبقى سريعاً على أي هاتف من أول منتج حتى الدفع.</p>
+            <ul class="checks">
+              <li><span class="i" aria-hidden="true">check</span><span>صفحات منتجات بالألوان والمقاسات والمخزون</span></li>
+              <li><span class="i" aria-hidden="true">check</span><span>فلاتر وحقيبة تسوّق ودفع بسيط</span></li>
+              <li><span class="i" aria-hidden="true">check</span><span>مدفوعات عبر خدمة مثل Stripe</span></li>
+            </ul>
+            <p class="fit">مناسبة لعلامات الملابس والحرفيين ومجموعات المنتجات الصغيرة.</p>
+          </div>
+          <a class="example" href="https://madebymyst.github.io/recur/ar/" target="_blank" rel="noopener">
+            <span class="shot"><img src="../assets/work-recur-ar.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>
+            <span class="example-label">مثال: RECUR<span class="i" aria-hidden="true">arrow_outward</span></span><span class="vh"> (تُفتح في نافذة جديدة)</span>
+          </a>
+        </div>
+        <div class="panel" id="panel-dashboards" role="tabpanel" aria-labelledby="tab-dashboards">
+          <div class="panel-copy">
+            <h3>لوحات التحكم</h3>
+            <p>صفحة واحدة للأرقام التي تتابعها كل يوم، فترى كيف تسير الأمور دون البحث في جداول البيانات.</p>
+            <ul class="checks">
+              <li><span class="i" aria-hidden="true">check</span><span>المبيعات أو الطلبات أو المخزون في مكان واحد</span></li>
+              <li><span class="i" aria-hidden="true">check</span><span>رسوم بيانية تُقرأ من نظرة</span></li>
+              <li><span class="i" aria-hidden="true">check</span><span>وتعمل على الهاتف عند الكاونتر بالسهولة نفسها</span></li>
+            </ul>
+            <p class="fit">مناسبة لأصحاب المتاجر والمقاهي والفرق الصغيرة.</p>
+          </div>
+          <a class="example" href="https://madebymyst.github.io/crema-dashboard/ar/" target="_blank" rel="noopener">
+            <span class="shot"><img src="../assets/work-crema-dashboard-ar.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>
+            <span class="example-label">مثال: لوحة كريما<span class="i" aria-hidden="true">arrow_outward</span></span><span class="vh"> (تُفتح في نافذة جديدة)</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- WHY SIMPLE: the words light up as you scroll through -->
+      <section class="wrap" aria-labelledby="why-title">
+        <div class="why">
+          <span class="mark" aria-hidden="true"></span>
+          <h2 id="why-title">لماذا البساطة؟</h2>
+          <p>
+            <span class="wd" style="--i: 0; --n: 32">يقرّر</span> <span class="wd" style="--i: 1; --n: 32">معظم</span> <span class="wd" style="--i: 2; --n: 32">الناس</span> <span class="wd" style="--i: 3; --n: 32">في</span> <span class="wd" style="--i: 4; --n: 32">ثوانٍ</span> <span class="wd" style="--i: 5; --n: 32">قليلة</span> <span class="wd" style="--i: 6; --n: 32">إن</span> <span class="wd" style="--i: 7; --n: 32">كانوا</span> <span class="wd" style="--i: 8; --n: 32">سيبقون</span> <span class="wd" style="--i: 9; --n: 32">في</span> <span class="wd" style="--i: 10; --n: 32">موقع</span> <span class="wd" style="--i: 11; --n: 32">ما.</span> <span class="wd" style="--i: 12; --n: 32">لذلك</span> <span class="wd" style="--i: 13; --n: 32">أبقي</span> <span class="wd" style="--i: 14; --n: 32">الأمور</span> <span class="wd" style="--i: 15; --n: 32">بسيطة</span> <span class="wd" style="--i: 16; --n: 32">عن</span> <span class="wd" style="--i: 17; --n: 32">قصد:</span> <span class="wd" style="--i: 18; --n: 32">رسالة</span> <span class="wd" style="--i: 19; --n: 32">واحدة</span> <span class="wd" style="--i: 20; --n: 32">واضحة،</span> <span class="wd" style="--i: 21; --n: 32">وصفحات</span> <span class="wd" style="--i: 22; --n: 32">تُحمَّل</span> <span class="wd" style="--i: 23; --n: 32">بسرعة</span> <span class="wd" style="--i: 24; --n: 32">على</span> <span class="wd" style="--i: 25; --n: 32">أي</span> <span class="wd" style="--i: 26; --n: 32">هاتف،</span> <span class="wd" style="--i: 27; --n: 32">وكود</span> <span class="wd" style="--i: 28; --n: 32">بسيط</span> <span class="wd" style="--i: 29; --n: 32">يسهل</span> <span class="wd" style="--i: 30; --n: 32">تغييره</span> <span class="wd" style="--i: 31; --n: 32">لاحقاً.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- GET IN TOUCH -->
+      <section class="wrap section reach" aria-labelledby="talk-title">
+        <div class="reveal">
+          <h2 id="talk-title">عندك مشروع؟ لنتحدث.</h2>
+          <p class="lede">
+            أرسل لي بعض التفاصيل وسأعود إليك. تفضّل منصات العمل الحر؟
+            تجدني عليها أيضاً.
+          </p>
+          <div class="actions">
+            <a class="btn filled" href="contact.html">ابدأ مشروعاً<span class="i i-go" aria-hidden="true">arrow_forward</span></a>
+          </div>
+        </div>
+        <ul class="ways" data-stagger>
+          <li>
+            <a class="way" href="mailto:mystique20084589@gmail.com">
+              <span class="way-text"><strong>البريد الإلكتروني</strong><small>mystique20084589@<wbr />gmail.com</small></span>
+              <span class="i" aria-hidden="true">arrow_outward</span>
+            </a>
+          </li>
+          <li>
+              <a class="way" href="https://www.upwork.com/freelancers/~01f1c8b9c3e2a7b9e5" target="_blank" rel="noopener">
+                <span class="way-text"><strong>Upwork</strong><small>اعمل معي عبر Upwork</small></span>
+                <span class="i" aria-hidden="true">arrow_outward</span><span class="vh"> (تُفتح في نافذة جديدة)</span>
+              </a>
+            </li>
+          <li>
+              <a class="way" href="https://www.freelancer.com/u/mystiqdev" target="_blank" rel="noopener">
+                <span class="way-text"><strong>Freelancer</strong><small>اعمل معي عبر Freelancer</small></span>
+                <span class="i" aria-hidden="true">arrow_outward</span><span class="vh"> (تُفتح في نافذة جديدة)</span>
+              </a>
+            </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-foot">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>MadeByMyst</a>
+            <p>مواقع بسيطة للشركات الصغيرة والمنتجات الجديدة، من عُمان.</p>
+          </div>
+          <nav class="foot-col" aria-labelledby="foot-pages">
+            <h2 id="foot-pages">الصفحات</h2>
+            <ul>
+              <li><a href="index.html">الرئيسية</a></li>
+              <li><a href="work.html">أعمالي</a></li>
+              <li><a href="services.html">خدماتي</a></li>
+              <li><a href="about.html">عنّي</a></li>
+              <li><a href="contact.html">تواصل</a></li>
+            </ul>
+          </nav>
+          <nav class="foot-col" aria-labelledby="foot-elsewhere">
+            <h2 id="foot-elsewhere">تجدني على</h2>
+            <ul>
+              <li><a href="mailto:mystique20084589@gmail.com">البريد الإلكتروني</a></li>
+              <li><a href="https://www.upwork.com/freelancers/~01f1c8b9c3e2a7b9e5" target="_blank" rel="noopener">Upwork<span class="vh"> (تُفتح في نافذة جديدة)</span></a></li>
+              <li><a href="https://www.freelancer.com/u/mystiqdev" target="_blank" rel="noopener">Freelancer<span class="vh"> (تُفتح في نافذة جديدة)</span></a></li>
+              <li><a href="https://github.com/MadeByMyst" target="_blank" rel="noopener">GitHub<span class="vh"> (تُفتح في نافذة جديدة)</span></a></li>
+              <li><a href="https://www.instagram.com/_mystiqdev72/" target="_blank" rel="noopener">Instagram<span class="vh"> (تُفتح في نافذة جديدة)</span></a></li>
+              <li><a href="https://www.linkedin.com/in/mystique-x-9572b93a7/" target="_blank" rel="noopener">LinkedIn<span class="vh"> (تُفتح في نافذة جديدة)</span></a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="foot-bottom">
+          <p>&copy; <span data-year>2026</span> MadeByMyst (Shahab MD)</p>
+          <a href="about.html#credits">الخطوط والأيقونات والشكر</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

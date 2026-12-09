@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -8,6 +8,9 @@
     <meta name="theme-color" content="#fff8f8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#181213" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://madebymyst.github.io/work.html" />
+    <link rel="alternate" hreflang="ar" href="https://madebymyst.github.io/ar/work.html" />
+    <link rel="alternate" hreflang="en" href="https://madebymyst.github.io/work.html" />
+    <link rel="alternate" hreflang="x-default" href="https://madebymyst.github.io/work.html" />
 
     <!-- Link previews (WhatsApp, Instagram, LinkedIn, X...) -->
     <meta property="og:type" content="website" />
@@ -18,26 +21,31 @@
     <meta property="og:image" content="https://madebymyst.github.io/assets/social-card.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="ar_OM" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="assets/favicon.ico" sizes="32x32" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
-    <!-- Type (Funnel Display and Funnel Sans) and icons (Material Symbols), from Google Fonts -->
+    <!-- Type (Funnel Display and Funnel Sans, plus Noto Sans Arabic for the one Arabic word) and icons (Material Symbols), from Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&icon_names=add,arrow_forward,arrow_outward,check,check_circle,chevron_left,chevron_right,code,content_copy,dark_mode,design_services,error,home,light_mode,mail,person,send,work&display=block" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600&text=%D8%B9%D8%B1%D8%A8%D9%8A&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&icon_names=add,arrow_forward,arrow_outward,check,check_circle,chevron_left,chevron_right,code,content_copy,dark_mode,design_services,error,home,light_mode,mail,palette,person,send,work&display=block" />
     <link rel="stylesheet" href="styles.css" />
     <script>
-      // before the first paint: the theme you picked last time
+      // before the first paint: the theme and palette you picked last time
       (function () {
         var d = document.documentElement;
         d.classList.add("js");
         try {
           var t = localStorage.getItem("mbm-theme");
           if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+          var p = localStorage.getItem("mbm-palette");
+          if (p === "mocha" || p === "gruvbox" || p === "nord" || p === "tokyo") d.setAttribute("data-palette", p);
         } catch (e) {}
       })();
     </script>
@@ -67,9 +75,25 @@
           <a href="contact.html">Contact</a>
           <span class="nav-ink" aria-hidden="true"></span>
         </nav>
-        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
-          <span class="i" aria-hidden="true">light_mode</span>
-        </button>
+        <div class="theme-pick">
+          <button class="icon-btn theme-btn" type="button" data-theme-menu aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Theme" title="Theme">
+            <span class="i" aria-hidden="true">palette</span>
+          </button>
+          <!-- the theme menu: Default (light or dark), and four dark palettes developers know from their editors -->
+          <div class="theme-menu" id="theme-menu" hidden>
+            <p class="theme-menu-title">Theme</p>
+            <button type="button" data-palette="default" aria-pressed="true"><span class="sw" aria-hidden="true"><i style="background: #fff8f8"></i><i style="background: #181213"></i><i style="background: #e6588a"></i></span>Default<span class="i" aria-hidden="true">check</span></button>
+            <button type="button" data-palette="mocha" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background: #1e1e2e"></i><i style="background: #313244"></i><i style="background: #f5c2e7"></i></span>Catppuccin Mocha<span class="i" aria-hidden="true">check</span></button>
+            <button type="button" data-palette="gruvbox" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background: #282828"></i><i style="background: #3c3836"></i><i style="background: #fe8019"></i></span>Gruvbox<span class="i" aria-hidden="true">check</span></button>
+            <button type="button" data-palette="nord" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background: #2e3440"></i><i style="background: #3b4252"></i><i style="background: #88c0d0"></i></span>Nord<span class="i" aria-hidden="true">check</span></button>
+            <button type="button" data-palette="tokyo" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background: #1a1b26"></i><i style="background: #24283b"></i><i style="background: #7aa2f7"></i></span>Tokyo Night<span class="i" aria-hidden="true">check</span></button>
+            <div class="theme-mode" role="group" aria-label="Light or dark">
+              <button type="button" data-mode="light" aria-pressed="false"><span class="i" aria-hidden="true">light_mode</span>Light</button>
+              <button type="button" data-mode="dark" aria-pressed="false"><span class="i" aria-hidden="true">dark_mode</span>Dark</button>
+            </div>
+          </div>
+        </div>
+        <a class="lang" href="ar/work.html" hreflang="ar" lang="ar" aria-label="العربية">عربي</a>
         <a class="btn filled sm top-cta" href="contact.html">Start a project</a>
       </div>
     </header>
@@ -98,8 +122,8 @@
         <h1>Work</h1>
         <p class="lede">
           Four concept projects for made-up brands, designed and built to show how
-          I'd handle a real brief. Every one is live, so try them on your phone
-          as well.
+          I'd handle a real brief. Every one is live, in Arabic and English, so
+          try them on your phone as well.
         </p>
       </header>
 
@@ -107,23 +131,23 @@
         <nav aria-label="Projects" class="reveal">
           <ul class="ld-list" data-picker>
             <li>
-              <a href="#silicon-vpn">
-                <img src="assets/work-silicon-vpn.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
-                <span><strong>SiliconVPN</strong><small>Landing page</small></span>
+              <a href="#haven">
+                <img src="assets/work-haven.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
+                <span><strong>Haven</strong><small>Landing page</small></span>
                 <span class="i" aria-hidden="true">chevron_right</span>
               </a>
             </li>
             <li>
-              <a href="#logans-cafe">
-                <img src="assets/work-logans-cafe.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
-                <span><strong>Logan'sCafe</strong><small>Business website</small></span>
+              <a href="#crema">
+                <img src="assets/work-crema.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
+                <span><strong>Crema</strong><small>Business website</small></span>
                 <span class="i" aria-hidden="true">chevron_right</span>
               </a>
             </li>
             <li>
-              <a href="#logans-cafe-dashboard">
-                <img src="assets/work-logans-cafe-dashboard.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
-                <span><strong>Logan'sCafe Dashboard</strong><small>Owner dashboard</small></span>
+              <a href="#crema-dashboard">
+                <img src="assets/work-crema-dashboard.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
+                <span><strong>Crema Dashboard</strong><small>Owner dashboard</small></span>
                 <span class="i" aria-hidden="true">chevron_right</span>
               </a>
             </li>
@@ -138,66 +162,67 @@
         </nav>
 
         <div class="ld-detail">
-          <article class="project reveal" id="silicon-vpn" aria-labelledby="silicon-vpn-title">
-            <a class="project-shot" href="https://madebymyst.github.io/silicon-vpn/" target="_blank" rel="noopener">
-              <img src="assets/work-silicon-vpn.webp" alt="SiliconVPN homepage with the headline “Access the world. Your way.” over a photo of the Earth at night" width="1200" height="750" decoding="async" />
-              <span class="vh">Visit SiliconVPN (opens in a new tab)</span>
+          <article class="project reveal" id="haven" aria-labelledby="haven-title">
+            <a class="project-shot" href="https://madebymyst.github.io/haven/" target="_blank" rel="noopener">
+              <img src="assets/work-haven.webp" alt="Haven home page with the headline “Access the world. Your way.” beside a photo of the Earth at night" width="1200" height="750" decoding="async" />
+              <span class="vh">Visit Haven (opens in a new tab)</span>
             </a>
             <div class="project-body">
               <div class="project-tags">
                 <span class="chip">Landing page</span>
                 <span class="chip">Concept brand</span>
               </div>
-              <h2 id="silicon-vpn-title">SiliconVPN</h2>
-              <p>A landing page for a privacy app that explains, in plain words, why public Wi-Fi isn't private, then gets out of the way: features, simple pricing and an FAQ.</p>
+              <h2 id="haven-title">Haven</h2>
+              <p>A website for a privacy app that explains, in plain words, why public Wi-Fi isn't private. Five pages, in Arabic and English: how a VPN works, every server location with the time there now, simple pricing, and a checkout that opens in a popup.</p>
               <h3>Things to try</h3>
               <ul class="checks">
-                <li><span class="i" aria-hidden="true">arrow_forward</span><span>Read what café Wi-Fi gives away, with and without a VPN</span></li>
-                <li><span class="i" aria-hidden="true">arrow_forward</span><span>Compare the three plans, with the yearly prices noted</span></li>
-                <li><span class="i" aria-hidden="true">arrow_forward</span><span>Open a question in the FAQ</span></li>
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>Pick a plan and go through the checkout popup, with the example details</span></li>
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>Find a server city and see what time it is there</span></li>
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>Switch the prices between monthly and yearly</span></li>
               </ul>
               <div class="actions">
-                <a class="btn filled" href="https://madebymyst.github.io/silicon-vpn/" target="_blank" rel="noopener">Visit SiliconVPN<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (opens in a new tab)</span></a>
-                <a class="btn outlined" href="https://github.com/MadeByMyst/silicon-vpn" target="_blank" rel="noopener"><span class="i" aria-hidden="true">code</span>View the code<span class="vh"> (opens in a new tab)</span></a>
+                <a class="btn filled" href="https://madebymyst.github.io/haven/" target="_blank" rel="noopener">Visit Haven<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (opens in a new tab)</span></a>
+                <a class="btn outlined" href="https://github.com/MadeByMyst/haven" target="_blank" rel="noopener"><span class="i" aria-hidden="true">code</span>View the code<span class="vh"> (opens in a new tab)</span></a>
               </div>
             </div>
           </article>
-          <article class="project reveal" id="logans-cafe" aria-labelledby="logans-cafe-title">
-            <a class="project-shot" href="https://madebymyst.github.io/logans-cafe/" target="_blank" rel="noopener">
-              <img src="assets/work-logans-cafe.webp" alt="Logan'sCafe homepage with the headline “Crafted with care, served with love.” over a photo of coffee cups" width="1200" height="750" decoding="async" />
-              <span class="vh">Visit Logan'sCafe (opens in a new tab)</span>
+          <article class="project reveal" id="crema" aria-labelledby="crema-title">
+            <a class="project-shot" href="https://madebymyst.github.io/crema/" target="_blank" rel="noopener">
+              <img src="assets/work-crema.webp" alt="Crema homepage with the headline “Crafted with care, served with love.” over a photo of coffee cups" width="1200" height="750" decoding="async" />
+              <span class="vh">Visit Crema (opens in a new tab)</span>
             </a>
             <div class="project-body">
               <div class="project-tags">
                 <span class="chip">Business website</span>
                 <span class="chip">Concept brand</span>
               </div>
-              <h2 id="logans-cafe-title">Logan'sCafe</h2>
-              <p>A website for a cosy neighbourhood café: warm photos, a menu you can scan in seconds, and opening hours that tell you if it's open right now.</p>
+              <h2 id="crema-title">Crema</h2>
+              <p>A website for a cosy neighbourhood café: warm photos, a menu you can scan in seconds, and opening hours that tell you if it's open right now. In Arabic and English, light and dark.</p>
               <h3>Things to try</h3>
               <ul class="checks">
                 <li><span class="i" aria-hidden="true">arrow_forward</span><span>Check whether it's open right now, shown at the top of every page</span></li>
                 <li><span class="i" aria-hidden="true">arrow_forward</span><span>Point at the menu on the home page to see each part's photo</span></li>
                 <li><span class="i" aria-hidden="true">arrow_forward</span><span>Scan the full menu, laid out like a printed café menu</span></li>
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>Switch to Arabic and see the whole site turn right to left</span></li>
               </ul>
               <div class="actions">
-                <a class="btn filled" href="https://madebymyst.github.io/logans-cafe/" target="_blank" rel="noopener">Visit Logan'sCafe<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (opens in a new tab)</span></a>
-                <a class="btn outlined" href="https://github.com/MadeByMyst/logans-cafe" target="_blank" rel="noopener"><span class="i" aria-hidden="true">code</span>View the code<span class="vh"> (opens in a new tab)</span></a>
+                <a class="btn filled" href="https://madebymyst.github.io/crema/" target="_blank" rel="noopener">Visit Crema<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (opens in a new tab)</span></a>
+                <a class="btn outlined" href="https://github.com/MadeByMyst/crema" target="_blank" rel="noopener"><span class="i" aria-hidden="true">code</span>View the code<span class="vh"> (opens in a new tab)</span></a>
               </div>
             </div>
           </article>
-          <article class="project reveal" id="logans-cafe-dashboard" aria-labelledby="logans-cafe-dashboard-title">
-            <a class="project-shot" href="https://madebymyst.github.io/logans-cafe-dashboard/" target="_blank" rel="noopener">
-              <img src="assets/work-logans-cafe-dashboard.webp" alt="Logan'sCafe owner dashboard with today's sales, a sales-by-hour chart and the order queue" width="1200" height="750" decoding="async" />
-              <span class="vh">Visit Logan'sCafe Dashboard (opens in a new tab)</span>
+          <article class="project reveal" id="crema-dashboard" aria-labelledby="crema-dashboard-title">
+            <a class="project-shot" href="https://madebymyst.github.io/crema-dashboard/" target="_blank" rel="noopener">
+              <img src="assets/work-crema-dashboard.webp" alt="Crema's dashboard with today's sales, a sales-by-hour chart and the order queue" width="1200" height="750" decoding="async" />
+              <span class="vh">Visit Crema Dashboard (opens in a new tab)</span>
             </a>
             <div class="project-body">
               <div class="project-tags">
                 <span class="chip">Owner dashboard</span>
                 <span class="chip">Concept brand</span>
               </div>
-              <h2 id="logans-cafe-dashboard-title">Logan'sCafe Dashboard</h2>
-              <p>The same café from behind the counter: a dashboard the owner checks through the day, with today's sales next to last week's, a live order queue, a menu they can edit and stock that says what to order next.</p>
+              <h2 id="crema-dashboard-title">Crema Dashboard</h2>
+              <p>The same café from behind the counter, as calm as its website: a dashboard the team checks through the day, with today's sales next to last week's, a live order queue, a menu they can edit and stock that says what to order next.</p>
               <h3>Things to try</h3>
               <ul class="checks">
                 <li><span class="i" aria-hidden="true">arrow_forward</span><span>Watch today's figures grow through the day as new orders join the queue</span></li>
@@ -205,8 +230,8 @@
                 <li><span class="i" aria-hidden="true">arrow_forward</span><span>Change a price or today's special. It stays in your browser only</span></li>
               </ul>
               <div class="actions">
-                <a class="btn filled" href="https://madebymyst.github.io/logans-cafe-dashboard/" target="_blank" rel="noopener">Visit Logan'sCafe Dashboard<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (opens in a new tab)</span></a>
-                <a class="btn outlined" href="https://github.com/MadeByMyst/logans-cafe-dashboard" target="_blank" rel="noopener"><span class="i" aria-hidden="true">code</span>View the code<span class="vh"> (opens in a new tab)</span></a>
+                <a class="btn filled" href="https://madebymyst.github.io/crema-dashboard/" target="_blank" rel="noopener">Visit Crema Dashboard<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (opens in a new tab)</span></a>
+                <a class="btn outlined" href="https://github.com/MadeByMyst/crema-dashboard" target="_blank" rel="noopener"><span class="i" aria-hidden="true">code</span>View the code<span class="vh"> (opens in a new tab)</span></a>
               </div>
             </div>
           </article>
@@ -221,12 +246,12 @@
                 <span class="chip">Concept brand</span>
               </div>
               <h2 id="recur-title">RECUR</h2>
-              <p>A shop for a streetwear brand with no limited drops. Products open in a popup, the bag remembers what's in it, there's a light and a dark theme, and a sold-out size tells you the day it's back.</p>
+              <p>A shop for a streetwear brand with no limited drops, in Arabic and English. Products open in a popup, the bag remembers what's in it, the checkout never charges a thing, and a sold-out size tells you the day it's back.</p>
               <h3>Things to try</h3>
               <ul class="checks">
                 <li><span class="i" aria-hidden="true">arrow_forward</span><span>Open a product, pick a colour and a size, and add it to the bag</span></li>
                 <li><span class="i" aria-hidden="true">arrow_forward</span><span>Find a sold-out size and see the day it comes back</span></li>
-                <li><span class="i" aria-hidden="true">arrow_forward</span><span>Switch between the light and the dark theme</span></li>
+                <li><span class="i" aria-hidden="true">arrow_forward</span><span>Go through the checkout, with the example details</span></li>
               </ul>
               <div class="actions">
                 <a class="btn filled" href="https://madebymyst.github.io/recur/" target="_blank" rel="noopener">Visit RECUR<span class="i i-out" aria-hidden="true">arrow_outward</span><span class="vh"> (opens in a new tab)</span></a>

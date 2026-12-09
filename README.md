@@ -12,7 +12,7 @@
 
 ![The MadeByMyst portfolio](assets/social-card.png)
 
-The portfolio of **Mysti**, a self-taught front-end developer in Oman who builds landing pages, business websites, online shops and dashboards for small businesses and new products, in plain HTML, CSS and JavaScript.
+The portfolio of **Myst**, a self-taught front-end developer in Oman who builds landing pages, business websites, online shops and dashboards for small businesses and new products, in plain HTML, CSS and JavaScript.
 
 ## Why simple?
 
@@ -47,18 +47,20 @@ I use AI tools to work faster. The decisions stay with me: I choose the design, 
 
 | Project | Type | Links |
 |---|---|---|
-| **SiliconVPN** | Landing page, concept brand | [Live](https://madebymyst.github.io/silicon-vpn/) · [Code](https://github.com/MadeByMyst/silicon-vpn) |
-| **Logan'sCafe** | Business website, concept brand | [Live](https://madebymyst.github.io/logans-cafe/) · [Code](https://github.com/MadeByMyst/logans-cafe) |
-| **Logan'sCafe Dashboard** | Owner dashboard, concept brand | [Live](https://madebymyst.github.io/logans-cafe-dashboard/) · [Code](https://github.com/MadeByMyst/logans-cafe-dashboard) |
+| **Haven** (was SiliconVPN) | Landing page, concept brand | [Live](https://madebymyst.github.io/haven/) · [Code](https://github.com/MadeByMyst/haven) |
+| **Crema** (was Logan'sCafe) | Business website, concept brand | [Live](https://madebymyst.github.io/crema/) · [Code](https://github.com/MadeByMyst/crema) |
+| **Crema Dashboard** | Owner dashboard, concept brand | [Live](https://madebymyst.github.io/crema-dashboard/) · [Code](https://github.com/MadeByMyst/crema-dashboard) |
 | **RECUR** | Online store, concept brand | [Live](https://madebymyst.github.io/recur/) · [Code](https://github.com/MadeByMyst/recur) |
 | **MadeByMyst** | Portfolio, this repo | [Live](https://madebymyst.github.io/) |
+
+Every project, and this site, is in English (at the root of each address) and Arabic (under `/ar/`).
 
 ## The look
 
 Soft and flat, with a lot of life in it. No gradients, no glows and no blur.
 
 - **One pink.** `#e6588a` fills the main buttons and the "Why simple?" band, with dark text on it. A deeper pink (light theme) or a paler one (dark theme) is used for links, so every piece of text stays easy to read.
-- **Light and dark.** The site follows your system setting until you pick a theme with the button in the header, and remembers the choice.
+- **A theme menu.** The palette button in the header opens Default (the pink one, light or dark, following your device until you pick) and four dark palettes developers know from their editors: Catppuccin Mocha, Gruvbox, Nord and Tokyo Night. Each one sets the same colour tokens in its own colours, with its own accent in place of the pink. The choices are kept as `mbm-theme` and `mbm-palette`, and put back before the first paint.
 - **Type from Google Fonts:** Funnel Display for headings and Funnel Sans for everything else.
 - **Icons from Google:** Material Symbols Rounded, loaded from Google Fonts with only the icons the site uses. They're used sparingly, only where they do a job (arrows, the menu, the theme switch, status), and their fill and weight change smoothly.
 
@@ -77,7 +79,7 @@ The site moves, but every movement has a reason, and none of it happens if you'v
 
 ## Pages
 
-Each page has its own layout.
+Each page has its own layout. The English pages are at the root; the same pages in Arabic are in `ar/` and read right to left, and EN / عربي in the header switches between them. In Arabic the type is Alexandria (headings) and Noto Sans Arabic (text), and the name MadeByMyst stays in Funnel Display.
 
 | Page | What's on it |
 |---|---|
@@ -86,7 +88,7 @@ Each page has its own layout.
 | `services.html` | The four kinds of site, each with its example, beside what every site comes with, then common questions |
 | `about.html` | One column, read like a letter: how I work, how I use AI, the tech stack and credits |
 | `contact.html` | The contact form beside the other ways to reach me and how it works |
-| `404.html` | Shown by GitHub Pages for any address that doesn't exist |
+| `404.html` | Shown by GitHub Pages for any address that doesn't exist, in English with a line in Arabic (it's the only page without an `ar/` copy) |
 
 On wide screens the pages are in the header; on phones they sit in a bar at the bottom of the screen. Links to the old one-page site (like `/#contact`) still work: they open the page that part now lives on.
 
@@ -95,11 +97,11 @@ On wide screens the pages are in the header; on phones they sit in a bar at the 
 | File | What it does |
 |---|---|
 | `styles.css` | Design tokens at the top (each colour written light first, dark second), then each part, written mobile-first. All the motion is together near the end. |
-| `script.js` | The theme switch, the sliding lines, the ripple, the rise-in, the carousel buttons, the tabs, the project list, the copy button and the contact form. Every page works without it. |
+| `script.js` | The theme menu, the sliding lines, the ripple, the rise-in, the carousel buttons, the tabs, the project list, the copy button and the contact form. Every page works without it. |
 
-The header, the bar at the bottom and the footer are repeated in each page, so change them in all six files.
+The header (with the theme menu), the bar at the bottom and the footer are repeated in each page, so change them in all eleven files: six in English and five in `ar/`. The `404.html` uses addresses from the root (`/work.html`), because GitHub Pages shows it at any depth. Each project has two screenshots in `assets/`: `work-<name>.webp` (English) and `work-<name>-ar.webp` (Arabic).
 
-**The offer.** A pink bar at the top of every page reads "20% discount for my first three clients", and the "How much does a website cost?" answer on `services.html` says the same. Once three clients have signed up, delete the `<div class="offer">` block from all six pages and that sentence from the answer. To use a new icon, add its name to the `icon_names` list in the Material Symbols link in each page's `<head>` (the list stays in a-z order), then write `<span class="i" aria-hidden="true">icon_name</span>`.
+**The offer.** A pink bar at the top of every page reads "20% discount for my first three clients", and the "How much does a website cost?" answer on `services.html` says the same. Once three clients have signed up, delete the `<div class="offer">` block from the nine pages that have it (all but the two home pages) and that sentence from the answer. To use a new icon, add its name to the `icon_names` list in the Material Symbols link in each page's `<head>` (the list stays in a-z order), then write `<span class="i" aria-hidden="true">icon_name</span>`.
 
 No frameworks, no build step. The outside services are Google Fonts (type and icons) and [FormSubmit](https://formsubmit.co) for the contact form.
 
@@ -114,6 +116,8 @@ python3 -m http.server
 | Asset | Source |
 |---|---|
 | Type | [Funnel Display and Funnel Sans](https://fonts.google.com/specimen/Funnel+Display) by NORD ID and Kristian Möller, SIL Open Font License, via Google Fonts |
+| Arabic type | [Alexandria](https://fonts.google.com/specimen/Alexandria) by Mohamed Gaber and [Noto Sans Arabic](https://fonts.google.com/noto/specimen/Noto+Sans+Arabic) by Google, SIL Open Font License, via Google Fonts |
+| Theme colours | [Catppuccin](https://catppuccin.com/), [Gruvbox](https://github.com/morhetz/gruvbox), [Nord](https://www.nordtheme.com/) and [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme), all MIT License |
 | Icons | [Material Symbols](https://fonts.google.com/icons) by Google, Apache License 2.0, via Google Fonts |
 | Screenshots | My own concept projects |
 

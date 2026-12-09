@@ -109,6 +109,163 @@
   }
 }
 
+/* THE OTHER THEMES: four dark palettes from the editors and terminals a lot
+   of developers live in, picked from the theme menu in the header. Each one
+   sets the same tokens as above, in that palette's own colours, and its own
+   accent takes the place of the pink. They're dark themes, so the light or
+   dark choice only applies to Default. */
+
+:root[data-palette] {
+  color-scheme: dark;
+}
+
+/* Catppuccin Mocha: soft pastels on a deep blue-grey, with its pink */
+:root[data-palette="mocha"] {
+  --bg: #1e1e2e;
+  --s1: color-mix(in oklab, #1e1e2e 72%, #313244);
+  --s2: color-mix(in oklab, #1e1e2e 45%, #313244);
+  --s3: #313244;
+  --s4: #45475a;
+  --text: #cdd6f4;
+  --text-2: #bac2de;
+  --line: #313244;
+  --line-2: #7f849c;
+  --brand: #f5c2e7;
+  --on-brand: #11111b;
+  --brand-hover: color-mix(in oklab, #f5c2e7 86%, #11111b);
+  --mark: #f5c2e7;
+  --primary: #f5c2e7;
+  --soft: color-mix(in oklab, #f5c2e7 26%, #1e1e2e);
+  --on-soft: #f5e0dc;
+  --quiet: #313244;
+  --on-quiet: #cdd6f4;
+  --error: #f38ba8;
+  --success: #a6e3a1;
+}
+
+/* Gruvbox: warm browns and cream, with its orange */
+:root[data-palette="gruvbox"] {
+  --bg: #282828;
+  --s1: color-mix(in oklab, #282828 72%, #3c3836);
+  --s2: color-mix(in oklab, #282828 45%, #3c3836);
+  --s3: #3c3836;
+  --s4: #504945;
+  --text: #ebdbb2;
+  --text-2: #d5c4a1;
+  --line: #3c3836;
+  --line-2: #928374;
+  --brand: #fe8019;
+  --on-brand: #1d2021;
+  --brand-hover: color-mix(in oklab, #fe8019 86%, #1d2021);
+  --mark: #fe8019;
+  --primary: #fe8019;
+  --soft: color-mix(in oklab, #fe8019 24%, #282828);
+  --on-soft: #fbf1c7;
+  --quiet: #3c3836;
+  --on-quiet: #ebdbb2;
+  --error: #fb4934;
+  --success: #b8bb26;
+}
+
+/* Nord: arctic slate and snow, with its frost blue */
+:root[data-palette="nord"] {
+  --bg: #2e3440;
+  --s1: color-mix(in oklab, #2e3440 60%, #3b4252);
+  --s2: #3b4252;
+  --s3: #434c5e;
+  --s4: #4c566a;
+  --text: #eceff4;
+  --text-2: #d8dee9;
+  --line: #3b4252;
+  --line-2: #7b88a1;
+  --brand: #88c0d0;
+  --on-brand: #2e3440;
+  --brand-hover: color-mix(in oklab, #88c0d0 86%, #2e3440);
+  --mark: #88c0d0;
+  --primary: #88c0d0;
+  --soft: color-mix(in oklab, #88c0d0 24%, #2e3440);
+  --on-soft: #eceff4;
+  --quiet: #3b4252;
+  --on-quiet: #eceff4;
+  --error: color-mix(in oklab, #bf616a 70%, #eceff4);
+  --success: #a3be8c;
+}
+
+/* Tokyo Night: city-at-night navy, with its blue */
+:root[data-palette="tokyo"] {
+  --bg: #1a1b26;
+  --s1: #1f2335;
+  --s2: #24283b;
+  --s3: #292e42;
+  --s4: #3b4261;
+  --text: #c0caf5;
+  --text-2: #a9b1d6;
+  --line: #292e42;
+  --line-2: #737aa2;
+  --brand: #7aa2f7;
+  --on-brand: #16161e;
+  --brand-hover: color-mix(in oklab, #7aa2f7 86%, #16161e);
+  --mark: #7aa2f7;
+  --primary: #7aa2f7;
+  --soft: color-mix(in oklab, #7aa2f7 24%, #1a1b26);
+  --on-soft: #c0caf5;
+  --quiet: #292e42;
+  --on-quiet: #c0caf5;
+  --error: #f7768e;
+  --success: #9ece6a;
+}
+
+/* RIGHT TO LEFT: which way the page reads, 1 left to right and -1 right to
+   left. Slides, nudges and tilts are multiplied by it, so they mirror in Arabic */
+:root {
+  --dir: 1;
+  --start: left;
+}
+
+[dir="rtl"] {
+  --dir: -1;
+  --start: right;
+}
+
+/* in Arabic: Alexandria for headings (bold and modern, like Funnel Display)
+   and Noto Sans Arabic for reading. The name MadeByMyst stays in Funnel */
+:root:lang(ar) {
+  --font: "Noto Sans Arabic", "Funnel Sans", system-ui, sans-serif;
+  --font-display: "Alexandria", "Funnel Display", system-ui, sans-serif;
+}
+
+/* joined letters must never be spaced apart, and Arabic needs taller lines */
+:lang(ar) :not(.brand, .brand *) {
+  letter-spacing: 0 !important;
+}
+
+body:lang(ar) {
+  line-height: 1.75;
+}
+
+:lang(ar) :is(h1, h2) {
+  line-height: 1.3;
+}
+
+.brand:lang(ar) {
+  font-family: "Funnel Display", system-ui, sans-serif;
+}
+
+/* the home page's headline and the "Why simple?" words are set tight in
+   Latin; Arabic needs the room */
+:lang(ar) .intro h1 {
+  line-height: 1.32;
+}
+
+:lang(ar) .why p {
+  line-height: 1.55;
+}
+
+/* arrows point the way you read: in Arabic they turn round (or lean the other way) */
+[dir="rtl"] :is(.i-go, .i-out, .slide-text .i, .ld-list .i, .carousel-nav .i, .example-label .i, .way > .i, .project .checks .i) {
+  scale: -1 1;
+}
+
 /* RESET & BASE */
 
 *,
@@ -227,7 +384,7 @@ p {
 .skip {
   position: absolute;
   top: -64px;
-  left: 16px;
+  inset-inline-start: 16px;
   z-index: 100;
   padding: 10px 18px;
   border-radius: var(--r-full);
@@ -387,11 +544,11 @@ p {
 }
 
 .btn:hover .i-go {
-  translate: 4px 0;
+  translate: calc(4px * var(--dir)) 0;
 }
 
 .btn:hover .i-out {
-  translate: 3px -3px;
+  translate: calc(3px * var(--dir)) -3px;
 }
 
 .btn.filled {
@@ -567,7 +724,7 @@ p {
 }
 
 .offer a:hover .i-go {
-  translate: 4px 0;
+  translate: calc(4px * var(--dir)) 0;
 }
 
 .offer .i {
@@ -606,7 +763,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-right: auto;
+  margin-inline-end: auto;
   color: var(--text);
   font-family: var(--font-display);
   font-size: 1.2rem;
@@ -634,20 +791,169 @@ p {
   display: none;
 }
 
-.theme-btn {
+/* THE THEME MENU: Default (light or dark) and four other palettes. Without
+   the script the page simply follows the device, so the menu isn't shown */
+.theme-pick {
+  position: relative;
   display: none;
 }
 
-.js .theme-btn {
+.js .theme-pick {
+  display: block;
+}
+
+.theme-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  z-index: 60;
+  width: 272px;
+  padding: 8px;
+  border-radius: var(--r-l);
+  background: var(--s1);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 20px 44px -20px rgb(0 0 0 / 0.45);
+}
+
+.theme-menu-title {
+  margin: 0;
+  padding: 6px 10px 8px;
+  color: var(--text-2);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.theme-menu [data-palette] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--r-m);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--d-quick) var(--ease);
+}
+
+.theme-menu [data-palette]:hover {
+  background: var(--s3);
+}
+
+.theme-menu [data-palette][aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--on-soft);
+}
+
+.theme-menu [data-palette] .i {
+  margin-inline-start: auto;
+  font-size: 20px;
+  opacity: 0;
+}
+
+.theme-menu [data-palette][aria-pressed="true"] .i {
+  opacity: 1;
+}
+
+/* three dots in each palette's own colours: page, surface and accent */
+.sw {
+  display: inline-flex;
+  flex: none;
+}
+
+.sw i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.4);
+}
+
+.sw i + i {
+  margin-inline-start: -4px;
+}
+
+/* light or dark, for Default only; the other palettes are dark */
+.theme-mode {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 8px 2px 2px;
+  border-top: 1px solid var(--line);
+}
+
+.theme-mode button {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  border: 0;
+  border-radius: var(--r-full);
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.theme-mode button:hover {
+  color: var(--text);
+}
+
+.theme-mode button[aria-pressed="true"] {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.theme-mode .i {
+  font-size: 18px;
+}
+
+/* the language switch, beside the theme menu */
+.lang {
   display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: var(--r-full);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color var(--d-quick) var(--ease);
+}
+
+.lang:hover {
+  background: var(--s3);
+}
+
+.lang:lang(ar) {
+  font-family: "Noto Sans Arabic", system-ui, sans-serif;
+  font-size: 1rem;
+}
+
+/* an Arabic line on an English page (the 404 points Arabic readers home) */
+:root:not(:lang(ar)) p:lang(ar) {
+  font-family: "Noto Sans Arabic", system-ui, sans-serif;
+  letter-spacing: 0;
+  line-height: 1.75;
 }
 
 /* phones: the pages, in a bar at the bottom */
 .tabbar {
   position: fixed;
-  right: 0;
+  inset-inline: 0;
   bottom: 0;
-  left: 0;
   z-index: 40;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -735,6 +1041,12 @@ p {
   padding: 0.08em 0.1em 0.2em;
   margin: -0.08em -0.1em -0.2em;
   vertical-align: top;
+}
+
+/* Arabic letters carry dots and marks further above and below */
+:lang(ar) .word {
+  padding: 0.3em 0.15em 0.4em;
+  margin: -0.3em -0.15em -0.4em;
 }
 
 .word > span {
@@ -841,7 +1153,7 @@ p {
   font-size: var(--fs-small);
 }
 
-/* HOME: WORK, IN A ROW YOU CAN SWIPE *//* HOME: WORK, IN A ROW YOU CAN SWIPE */
+/* HOME: WORK, IN A ROW YOU CAN SWIPE */
 
 .carousel {
   display: grid;
@@ -912,10 +1224,10 @@ p {
 }
 
 .slide-text .i {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--primary);
   opacity: 0;
-  translate: -8px 0;
+  translate: calc(-8px * var(--dir)) 0;
   transition:
     opacity var(--d-medium) var(--ease),
     translate var(--d-medium) var(--spring);
@@ -1147,7 +1459,8 @@ html:not(.js) .panel + .panel {
   align-items: center;
   gap: 16px;
   min-height: 72px;
-  padding: 12px 20px 12px 24px;
+  padding-block: 12px;
+  padding-inline: 24px 20px;
   color: var(--text);
   text-decoration: none;
   transition: background-color var(--d-quick) var(--ease);
@@ -1231,7 +1544,8 @@ a.way:hover > .i {
   grid-template-columns: 72px minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
-  padding: 8px 12px 8px 8px;
+  padding-block: 8px;
+  padding-inline: 8px 12px;
   border-radius: var(--r-m);
   color: var(--text);
   text-decoration: none;
@@ -1279,7 +1593,7 @@ a.way:hover > .i {
 
 .ld-list a:hover .i,
 .ld-list a[aria-current="true"] .i {
-  translate: 3px 0;
+  translate: calc(3px * var(--dir)) 0;
 }
 
 .ld-detail {
@@ -1425,7 +1739,7 @@ a.way:hover > .i {
 
 .svc-body .btn {
   justify-self: start;
-  margin-left: -10px;
+  margin-inline-start: -10px;
 }
 
 .aside {
@@ -1491,9 +1805,8 @@ a.way:hover > .i {
 .faq details::after {
   content: "";
   position: absolute;
-  right: 20px;
+  inset-inline: 20px;
   bottom: -3px;
-  left: 20px;
   height: 1px;
   background: var(--line);
   transition: opacity 350ms var(--ease);
@@ -1514,7 +1827,8 @@ a.way:hover > .i {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 18px 16px 18px 20px;
+  padding-block: 18px;
+  padding-inline: 20px 16px;
   border-radius: var(--r-l);
   font-size: 1.08rem;
   font-weight: 650;
@@ -1543,7 +1857,7 @@ a.way:hover > .i {
 }
 
 .faq summary:hover .q {
-  translate: 6px 0;
+  translate: calc(6px * var(--dir)) 0;
 }
 
 .faq details[open]:not(.closing) .q {
@@ -1790,8 +2104,8 @@ a.way:hover > .i {
 .steps li {
   display: grid;
   gap: 2px;
-  padding-left: 18px;
-  border-left: 3px solid var(--soft);
+  padding-inline-start: 18px;
+  border-inline-start: 3px solid var(--soft);
 }
 
 .steps strong {
@@ -1866,10 +2180,10 @@ a.way:hover > .i {
 .tf label {
   position: absolute;
   top: 17px;
-  left: 16px;
+  inset-inline-start: 16px;
   color: var(--text-2);
   pointer-events: none;
-  transform-origin: left top;
+  transform-origin: var(--start) top;
   transition:
     translate var(--d-medium) var(--spring),
     scale var(--d-medium) var(--spring),
@@ -1959,7 +2273,7 @@ a.way:hover > .i {
 }
 
 .choice input:checked + span {
-  padding-left: 10px;
+  padding-inline-start: 10px;
   background: var(--soft);
   box-shadow: none;
   color: var(--on-soft);
@@ -1967,7 +2281,7 @@ a.way:hover > .i {
 
 .choice input:checked + span > .i {
   width: 18px;
-  margin-right: 6px;
+  margin-inline-end: 6px;
 }
 
 .choice input:focus-visible + span {
@@ -2107,7 +2421,7 @@ a.way:hover > .i {
 
 .foot-col a:hover {
   color: var(--primary);
-  translate: 4px 0;
+  translate: calc(4px * var(--dir)) 0;
 }
 
 .foot-bottom {
@@ -2140,7 +2454,7 @@ a.way:hover > .i {
   }
 
   .faq .answer p {
-    padding-right: 72px;
+    padding-inline-end: 72px;
   }
 }
 
@@ -2186,7 +2500,7 @@ a.way:hover > .i {
     align-items: center;
     gap: 2px;
     height: 100%;
-    margin-right: 8px;
+    margin-inline-end: 8px;
   }
 
   .nav a {
@@ -2210,9 +2524,8 @@ a.way:hover > .i {
   html:not(.js) .nav a[aria-current="page"]::after {
     content: "";
     position: absolute;
-    right: 10px;
+    inset-inline: 10px;
     bottom: -1px;
-    left: 10px;
     height: 3px;
     border-radius: 3px 3px 0 0;
     background: var(--primary);
@@ -2245,7 +2558,7 @@ a.way:hover > .i {
 
   .top-cta {
     display: inline-flex;
-    margin-left: 4px;
+    margin-inline-start: 4px;
   }
 
   .foot-grid {
@@ -2338,6 +2651,11 @@ a.way:hover > .i {
    ========================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
+  /* the theme menu drops in under its button */
+  .theme-menu:not([hidden]) {
+    animation: menu-in 260ms var(--ease);
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -2371,7 +2689,7 @@ a.way:hover > .i {
     animation-delay: 650ms;
   }
 
-  /* the hourglass in the header turns over once  /* the hourglass in the header turns over once as the page opens */
+  /* the hourglass in the header turns over once as the page opens */
   .js .top .brand .mark {
     animation: turn-in 1100ms var(--spring) 300ms both;
   }
@@ -2417,10 +2735,6 @@ a.way:hover > .i {
   /* a sent message, and the icon on the theme switch, arrive with a little bounce */
   .form-status:not(:empty) {
     animation: fade-up 450ms var(--spring) both;
-  }
-
-  .theme-btn.turning .i {
-    animation: turn-in 600ms var(--spring) both;
   }
 
   /* the page you're on, in the bar at the bottom: the pill opens out */
@@ -2541,7 +2855,7 @@ a.way:hover > .i {
 @keyframes fade-in-right {
   from {
     opacity: 0;
-    translate: 24px 0;
+    translate: calc(24px * var(--dir)) 0;
   }
 }
 
@@ -2573,7 +2887,7 @@ a.way:hover > .i {
   }
 }
 
-@keyframes pip-in@keyframes pip-in {
+@keyframes pip-in {
   from {
     scale: 0.3 1;
   }
@@ -2625,4 +2939,12 @@ a.way:hover > .i {
     scroll-behavior: auto !important;
   }
 
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+    scale: 0.98;
+  }
 }
